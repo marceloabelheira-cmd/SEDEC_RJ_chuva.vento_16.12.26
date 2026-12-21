@@ -651,6 +651,46 @@ tr.row.hl td{background:#fff3d6}
 .mdcard .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);padding-top:6px;border-top:1px dashed var(--line)}
 .mdcard .ft .go2{background:var(--mc);color:#fff;border-radius:8px;padding:4px 10px;font-weight:800;white-space:nowrap}
 @media(min-width:961px){.hlinks{max-width:760px}}
+.replink{border-color:#FF6E1F!important}
+.rep .rrow{padding:10px 0;border-bottom:1px solid var(--line,#D5DCE6)}
+.rep .rsecs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px 14px;margin:8px 0 0 24px}
+.rep select{margin-left:8px;padding:5px 8px;border-radius:8px;border:1px solid #c9d3e0;font:inherit}
+.rep .rbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+#printroot{display:none}
+@media print{
+ @page{size:A4;margin:12mm}
+ body.printing>*:not(#printroot){display:none!important}
+ body.printing #printroot{display:block!important}
+ body.printing{background:#fff!important}
+ #printroot{font-family:"Segoe UI",Arial,sans-serif;color:#1C2B3F;font-size:10.5pt}
+ #printroot .rcap{page-break-after:always;padding:40mm 8mm 0;border-top:10mm solid #0B2545}
+ #printroot .rcap img{width:28mm;height:28mm}
+ #printroot .rcap .rk{color:#FF6E1F;font-weight:700;letter-spacing:.06em;font-size:10pt;margin-top:8mm;text-transform:uppercase}
+ #printroot .rcap h1{font-size:24pt;color:#0B2545;margin:4mm 0}
+ #printroot .rcap h2{font-size:13pt;color:#13315C;font-weight:600}
+ #printroot .rcap .re{font-size:12pt;font-weight:700;margin-top:10mm}
+ #printroot .rcap .rg{margin-top:20mm;color:#5B6676;font-size:9.5pt}
+ #printroot .rs{page-break-before:always}
+ #printroot .rs:first-of-type{page-break-before:auto}
+ #printroot .rh{background:#0B2545;color:#fff;padding:3mm 4mm;font-size:14pt;border-bottom:1.2mm solid #FF6E1F;margin:0 0 4mm}
+ #printroot .rmap{width:100%;border:1px solid #D5DCE6;margin:4mm 0}
+ #printroot .rkp{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+ #printroot .rkp div{border:1px solid #D5DCE6;border-top:1mm solid #FF6E1F;padding:2.5mm;border-radius:2mm}
+ #printroot .rkp span{display:block;font-size:8pt;text-transform:uppercase;color:#5B6676;font-weight:700}
+ #printroot .rkp b{display:block;font-size:16pt;color:#0B2545}
+ #printroot .rkp small{display:block;font-size:8.5pt}
+ #printroot .rkp em{display:block;font-size:8.5pt;color:#c2410c}
+ #printroot .tbl{overflow:visible!important;max-height:none!important}
+ #printroot table{width:100%;border-collapse:collapse;font-size:8.5pt;page-break-inside:auto}
+ #printroot tr{page-break-inside:avoid}
+ #printroot th{background:#0B2545!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #printroot *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #printroot .grid2{display:block!important}
+ #printroot .mdgrid{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+ #printroot .mdcard{break-inside:avoid;text-decoration:none;color:inherit;border:1px solid #D5DCE6;padding:2.5mm;border-radius:2mm;display:block}
+ #printroot a{color:#1a3c80}
+ #printroot .icrc,.relc,.tli{break-inside:avoid}
+}
 </style>
 </head>
 <body>
@@ -661,13 +701,14 @@ tr.row.hl td{background:#fff3d6}
       <div>
         <div class="evrow"><span class="evbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16.6A5 5 0 0 0 18 7h-1.3A8 8 0 1 0 4 15.3"/><path d="M8 19v2M12 21v2M16 19v2"/></svg>EVENTO DE CHUVAS · 16/12/2026</span><span class="eyebrow">Força Especializada · SEDEC-RJ</span></div>
         <h1>Alerta e Alarme<span class="sep">;</span> Chuva e Rios<span class="sep">;</span> Ocorrências e Danos<span class="sep">;</span> Resposta — Estado do Rio de Janeiro</h1>
-        <p>Painel detalhado do evento, com mapa por município, Matriz ICR e linha do tempo · Paty do Alferes (SE), Barra do Piraí (óbito), Miguel Pereira, Duque de Caxias, Rio Bonito, Valença e Paracambi · acompanhamento de 16 a 17/12/2026</p>
+        <p>Painel detalhado do evento, com mapa por município, Matriz ICR e linha do tempo · Paty do Alferes, Paracambi e Paraíba do Sul (SE), Barra do Piraí (óbito), Miguel Pereira, Valença, Vassouras, Barra Mansa, Niterói e São Gonçalo · acompanhamento de 16 a 18/12/2026</p>
       </div>
     </div>
     <div class="hright">
     <div class="hlinks">
       <button class="hlink sbtn" id="sbtn" title="Buscar (atalho: /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span><b>Buscar</b><small>municípios, fatos, ocorrências</small></span></button>
       <button class="hlink mdlink" id="mdbtn" title="Matérias e postagens sobre o evento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg><span><b>Mídia e redes</b><small id="mdbtns"></small></span></button>
+      <button class="hlink replink" id="repbtn" title="Gerar relatório em PDF ou PowerPoint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg><span><b>Gerar relatório</b><small>PDF ou PowerPoint</small></span></button>
       <a class="hlink" href="https://analistadegeoinformacao.github.io/painel-fe-sedec-rj/#amb=sisgeo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span><b>Painel FE-SEDEC <i>↗</i></b><small>SisGeO e monitoramento</small></span></a>
       <a class="hlink" href="https://marceloabelheira-cmd.github.io/PAINEL_CHUVAS_RJ_visaogeral/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16.6A5 5 0 0 0 18 7h-1.3A8 8 0 1 0 4 15.3"/><path d="M8 19v2M8 13v2M16 19v2M16 13v2M12 21v2M12 15v2"/></svg><span><b>Painel de Chuvas <i>↗</i></b><small>visão geral · Matriz ICR</small></span></a>
       <a class="hlink" href="https://marceloabelheira-cmd.github.io/SEDEC_RJ_chuva.vento_12.12.26/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span><b>Evento de 12/12 <i>↗</i></b><small>painel do evento anterior</small></span></a>
@@ -681,7 +722,7 @@ tr.row.hl td{background:#fff3d6}
 <button class="fab" id="fab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>Camadas</button>
 <div class="sheetbg" id="sheetbg"></div>
 <main>
-  <div class="skel"><b>Versão inicial (lote 1).</b> Montada com a Matriz ICR do Painel de Chuvas (evento de 16/12, 13 municípios), o RDMO-H 098/2026 (16/12, 00h–19h), o IDAP e 21 mensagens de Cell Broadcast do CEMADEN-RJ, as leituras do Painel Integrado de Monitoramento e o Flash Operacional de Miguel Pereira. Ainda <b>a informar</b>: noite de 16/12 e madrugada de 17/12 (RDMO-H 099), detalhes do óbito em Barra do Piraí, decreto de SE de Paty do Alferes, mobilizações das REDECs, Nota Técnica, fotos e matérias. Registros sem horário exato aparecem com “≈” ou “horário não informado”.</div>
+  <div class="skel"><b>Versão 2 (lotes 1 e 2).</b> Evento de 16/12 e desdobramentos até 18/12 (decretos, mobilizações, cheias do Paraíba do Sul). Fontes: Matriz ICR do Painel de Chuvas, RDMO-H 098 e 099/2026, mensagens do CEMADEN-RJ, Flashes FE-SEDEC, ocorrências CEstAD/CBMERJ, REDECs 3, 5, 6, 8 e 9, DGDEC, ANEEL e o <b>Painel Integrado FE-SEDEC</b> (SisGeO, alertas, mobilizações, decretos e danos, filtrados de 16 a 18/12). Ficam de fora a nova chuva de 18/12 à tarde e o evento de 19 e 20/12. Danos humanos ainda preliminares. Registros sem horário exato aparecem com “≈”. Use <b>Gerar relatório</b> para baixar o evento ou uma parte em PDF ou PowerPoint.</div>
   <section class="kgroups" id="kgroups"></section>
 
   <div class="layout">
@@ -741,7 +782,7 @@ tr.row.hl td{background:#fff3d6}
         <div class="lc oc" id="C_oc">
           <div class="lch" data-master="L_oc">
             <div class="lci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><path d="M12 7v4M12 14h.01"/></svg></div>
-            <div class="lct"><b>OCORRÊNCIAS</b><span>SisGeO/CBMERJ · 16/12 · estado</span></div>
+            <div class="lct"><b>OCORRÊNCIAS</b><span>SisGeO/CBMERJ · 16 e 17/12 · estado</span></div>
             <label class="tg" onclick="event.stopPropagation()"><input type="checkbox" id="L_oc" checked><i></i></label>
           </div>
           <div class="lcb">
@@ -789,7 +830,7 @@ tr.row.hl td{background:#fff3d6}
 
       <div class="card sbsec">
         <h3>Fontes</h3>
-        <div class="srcs"><b>Matriz ICR:</b> Painel de Chuvas (SEDEC-RJ) — evento de 16/12/2026: grau, índice e critérios (planilha lida em 21/12/2026).<br><b>Situação de Emergência:</b> registro “Decretou SE” de Paty do Alferes na Matriz ICR (decreto a informar).<br><b>Alerta e alarme:</b> SEDEC-RJ / CEMADEN-RJ (IDAP, Defesa Civil Alerta/Cell Broadcast) e RDMO-H 098 (toques de aviso).<br><b>Chuva:</b> Painel Integrado de Monitoramento CEMADEN-RJ/SEDEC; Matriz ICR; INMET (vento).<br><b>Ocorrências e danos:</b> SisGeO/CBMERJ (via RDMO-H 098); Flash Operacional FE-SEDEC (Miguel Pereira); g1 (via Matriz ICR).<br><b>Monitoramento:</b> RDMO-H 098/2026 (16/12, 00h às 19h) — FE-SEDEC/NI²AD: SisGeO, risco e severidade CEMADEN-RJ, IDAP, INMET e ANA/SAR.<br><b>A informar:</b> RDMO-H 099, Mobilizações Operacionais das REDECs, Nota Técnica, decretos, fotos e matérias.</div>
+        <div class="srcs"><b>Matriz ICR:</b> Painel de Chuvas (SEDEC-RJ) — evento de 16/12/2026 (planilha relida em 21/12/2026).<br><b>Situação de Emergência:</b> REDEC 5 e 6; decretos de Paracambi (nº 6.559/2026), Paraíba do Sul (nº 3.474/2026) e Paty do Alferes (nº 10.255/2026) no Painel Integrado FE-SEDEC.<br><b>Alerta e alarme:</b> SEDEC-RJ / CEMADEN-RJ (IDAP, Defesa Civil Alerta/Cell Broadcast, sirenes); RDMO-H 098 e 099 (toques de aviso).<br><b>Chuva e rios:</b> Painel Integrado de Monitoramento CEMADEN-RJ/SEDEC; Flashes FE-SEDEC; prefeituras de Paracambi e Barra Mansa; Alerta Rio; INMET; ANA/SAR.<br><b>Ocorrências e danos:</b> SisGeO/CBMERJ (Painel Integrado FE-SEDEC, dados de 21/12/2026 11h21, e RDMO-H 098 e 099); CEstAD; Flashes FE-SEDEC; Flash de Danos Humanos (17/12, 09h); retrato diário de danos de 17/12 (Painel Integrado, preliminar); informes das REDECs 3 e 9; ANEEL (via FE-SEDEC); g1 (via Matriz ICR).<br><b>Resposta:</b> Mobilizações Operacionais das REDECs 5, 6 e 8; DGDEC/CApLog (ajuda humanitária).<br><b>Repercussão:</b> imprensa e perfis locais citados nos Flashes FE-SEDEC.</div>
       </div>
     </aside>
 
@@ -857,7 +898,7 @@ tr.row.hl td{background:#fff3d6}
   <div class="ph"><div><h2>Outros produtos</h2><p>Sites, painéis e dashboards · abrem em nova aba</p></div><div class="pf" id="pf"></div></div>
   <div class="pgrid" id="pgrid"></div>
 </section></main>
-<div class="ftr">Painel do evento de chuvas de 16/12/2026, gerado a partir da Matriz ICR do Painel de Chuvas, do RDMO-H 098/2026 e das mensagens do CEMADEN-RJ e da FE-SEDEC. Versão inicial, em consolidação; leitura pontual, sem atualização automática. SEDEC-RJ · SUOP · GIGR-SEIF. · <a href="https://marceloabelheira-cmd.github.io/SEDEC_RJ_chuva.vento_12.12.26/" target="_blank" rel="noopener" style="color:inherit">Painel do evento de 12 e 13/12 ↗</a> · <a href="https://marceloabelheira-cmd.github.io/SEDEC_RJ_chuva.vento_03.12.26/" target="_blank" rel="noopener" style="color:inherit">Painel do evento de 03/12 ↗</a> · <a href="https://marceloabelheira-cmd.github.io/SEDEC_RJ_chuva.vento_28.11.26/" target="_blank" rel="noopener" style="color:inherit">Painel do evento de 28 a 30/11 ↗</a> · <a href="https://marceloabelheira-cmd.github.io/PAINEL_SEeAJUDAHUMANITARIA_chuvas2026.2027/#inicio" target="_blank" rel="noopener" style="color:inherit">Painel de SE, Ajuda Humanitária e atuação do GRAC ↗</a></div>
+<div class="ftr">Painel do evento de chuvas de 16/12/2026 e desdobramentos até 18/12, gerado a partir da Matriz ICR do Painel de Chuvas, dos RDMO-H 098 e 099/2026, das mensagens do CEMADEN-RJ, da FE-SEDEC e das REDECs e do Painel Integrado FE-SEDEC. Versão em consolidação; leitura pontual, sem atualização automática. SEDEC-RJ · SUOP · GIGR-SEIF. · <a href="https://marceloabelheira-cmd.github.io/SEDEC_RJ_chuva.vento_12.12.26/" target="_blank" rel="noopener" style="color:inherit">Painel do evento de 12 e 13/12 ↗</a> · <a href="https://marceloabelheira-cmd.github.io/SEDEC_RJ_chuva.vento_03.12.26/" target="_blank" rel="noopener" style="color:inherit">Painel do evento de 03/12 ↗</a> · <a href="https://marceloabelheira-cmd.github.io/SEDEC_RJ_chuva.vento_28.11.26/" target="_blank" rel="noopener" style="color:inherit">Painel do evento de 28 a 30/11 ↗</a> · <a href="https://marceloabelheira-cmd.github.io/PAINEL_SEeAJUDAHUMANITARIA_chuvas2026.2027/#inicio" target="_blank" rel="noopener" style="color:inherit">Painel de SE, Ajuda Humanitária e atuação do GRAC ↗</a></div>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true">
   <div class="modal">
@@ -883,35 +924,42 @@ const PRODS=[{"n": "SITE SEDEC-RJ", "u": "https://www.defesacivil.rj.gov.br/", "
 const PCAT={"Chuvas": ["#1565c0", "<path d=\"M20 16.6A5 5 0 0 0 18 7h-1.3A8 8 0 1 0 4 15.3\"/><path d=\"M8 19v2M12 21v2M16 19v2\"/>"], "El Niño": ["#e07a12", "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>"], "Planos e guias": ["#2e7d32", "<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z\"/><path d=\"M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5\"/>"], "Painéis temáticos": ["#7b1fa2", "<path d=\"M3 3v18h18\"/><path d=\"m7 15 4-4 3 3 5-6\"/>"], "Institucional e sistemas": ["#0f2557", "<path d=\"M3 21h18M5 21V8l7-5 7 5v13M9 21v-5h6v5\"/>"]};
 PRODS.push({"n":"EVENTO DE CHUVAS INTENSAS DE 12 E 13/12/2026 - Alerta e Alarme; Chuva e Rios; Ocorrências e Danos; Resposta","u":"https://marceloabelheira-cmd.github.io/SEDEC_RJ_chuva.vento_12.12.26/","c":"Chuvas","r":false});
 /* =====================================================================
-   DADOS DO EVENTO — CHUVAS DE 16/12/2026 (quarta-feira) e desdobramentos de 17/12
-   Fontes (lote 1): Painel de Chuvas (Matriz ICR, evento de 16/12/2026); RDMO-H 098/2026 (FE-SEDEC/NI²AD, 16/12, 00h–19h);
-   mensagens CEMADEN-RJ/SEDEC-RJ (IDAP, Defesa Civil Alerta/Cell Broadcast, Painel Integrado de Monitoramento, vento);
-   Flash Operacional FE-SEDEC (Miguel Pereira, 14h50).
+   DADOS DO EVENTO — CHUVAS DE 16/12/2026 (quarta-feira) E DESDOBRAMENTOS ATÉ 18/12
+   Recorte: chuva iniciada em 16/12, sua continuidade em 17/12 e desdobramentos (decretos, mobilizações, cheias do Paraíba do Sul).
+   Fica de fora: a nova chuva de 18/12 à tarde (IDAP das 15h44 e Cell Broadcast de Barra do Piraí às 16h36) e o evento de 19 e 20/12.
+   Fontes: Painel de Chuvas (Matriz ICR, evento de 16/12); RDMO-H 098 e 099/2026 (FE-SEDEC/NI²AD); mensagens CEMADEN-RJ/SEDEC-RJ
+   (IDAP, Defesa Civil Alerta/Cell Broadcast, sirenes, Painel Integrado de Monitoramento, vento); Flashes Operacionais FE-SEDEC;
+   ocorrências CEstAD/CBMERJ; Mobilizações e informes das REDECs 3, 5, 6, 8 e 9; DGDEC; ANEEL (via FE-SEDEC);
+   Painel Integrado FE-SEDEC (NI²AD) — SisGeO, alertas, mobilizações, decretos e danos, dados gerados em 21/12/2026 11h21, filtrados de 16 a 18/12.
    Tempo: minutos contados a partir de 16/12/2026 00h00 (horário de Brasília).
    ===================================================================== */
 const D0=16;
 const T=(d,h,m=0)=>(d-D0)*1440+h*60+m;        // T(16,15,30) → 16/12 15h30
-const T0=T(16,0), T1=T(17,12);
-const TS=T(16,12);                             // marcador genérico de registro sem horário
+const T0=T(16,0), T1=T(18,22);
+const TS=T(16,12);
 const T19=T(16,19);                            // fim do ciclo do RDMO-H 098 (registros "até 19h", sem horário individual)
 const DOW=["Quarta-feira","Quinta-feira","Sexta-feira","Sábado","Domingo","Segunda-feira"];
 const LINK_ANT={"1212":"https://marceloabelheira-cmd.github.io/SEDEC_RJ_chuva.vento_12.12.26/","0312":"https://marceloabelheira-cmd.github.io/SEDEC_RJ_chuva.vento_03.12.26/","2811":"https://marceloabelheira-cmd.github.io/SEDEC_RJ_chuva.vento_28.11.26/"};
 const PAINEL_CHUVAS="https://marceloabelheira-cmd.github.io/PAINEL_CHUVAS_RJ_visaogeral/";
+const PAINEL_FE="https://analistadegeoinformacao.github.io/painel-fe-sedec-rj/#amb=sisgeo";
 const SE_PAINEL="https://marceloabelheira-cmd.github.io/PAINEL_SEeAJUDAHUMANITARIA_chuvas2026.2027/";
 const SE_SLUG=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const G1_BM="https://g1.globo.com/rj/sul-do-rio-costa-verde/noticia/2026/12/16/forte-chuva-causa-alagamentos-em-barra-mansa.ghtml";
 const G1_BP="https://g1.globo.com/rj/sul-do-rio-costa-verde/noticia/2026/12/17/deslizamento-de-terra-atinge-casa-mata-mulher-e-fere-homem-em-barra-do-pirai.ghtml";
+const IG=c=>"https://www.instagram.com/"+c+"/";
 const lk=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`;
-// municípios com SE por este evento
-const SEP=[
- {m:"Paty do Alferes",ev:"16/12",dec:"Decretou SE — número, data e nível do decreto a informar",cob:"COBRADE a confirmar",fide:"a informar",etapa:"registro “Decretou SE” na Matriz ICR do Painel de Chuvas; Gabinete de Crise implantado e demanda de máquinas/equipamentos do GRAC",vig:"a informar",hom:""}];
-// SE de municípios deste painel, mas por outros eventos
-const SE_OUT=[["Cantagalo","chuvas de 03/12 — Decreto nº 4.574/2026"],["Bom Jardim","chuvas de 12/12 — Decreto nº 5.541/2026"]];
-const SE_INT=[["Paracambi","intenção de decretar SE, com Gabinete de Crise implantado (Matriz ICR)"]];
-const SE_ALL=new Set([...SEP.map(x=>x.m),...SE_OUT.map(x=>x[0])]);
 const fT=t=>{const d=D0+Math.floor(t/1440),r=((t%1440)+1440)%1440;return `${String(d).padStart(2,"0")}/12 ${String(Math.floor(r/60)).padStart(2,"0")}h${String(r%60).padStart(2,"0")}`};
 const fH=t=>{const r=((t%1440)+1440)%1440;return `${String(Math.floor(r/60)).padStart(2,"0")}h${String(r%60).padStart(2,"0")}`};
 const fTx=x=>x.sh?`${fT(x.t).slice(0,5)} · ${x.sh===1?"horário não informado":x.sh}`:(x.ap?"≈":"")+fT(x.t);
+
+/* ---- Situação de Emergência ---- */
+const SEP=[
+ {m:"Paracambi",ev:"16/12",dec:"Decreto nº 6.559, de 17/12/2026 — SE Nível II (edição extra do Diário Oficial do Município)",cob:"COBRADE 1.3.2.1.4 – Chuvas Intensas",fide:"a informar",etapa:"motivo: chuvas intensas de 16/12 — 79 mm em 4 h, 2 desabrigados, 1 moradia desabada, 5 residências atingidas por enxurrada, interdição da RJ-127 e erosão nas margens do Rio dos Macacos; Parecer Técnico nº 01/2026 da Defesa Civil Municipal (REDEC 6, 17/12 22h20)",vig:"a informar",hom:""},
+ {m:"Paraíba do Sul",ev:"16 e 17/12",dec:"Decreto nº 3.474, de 17/12/2026 — SE Nível II",cob:"COBRADE a confirmar (chuvas intensas e inundação do Rio Paraíba do Sul)",fide:"a informar",etapa:"REDEC 5 orientou o município em 17/12 sobre avaliação de danos, SE Nível II e registro das áreas afetadas por chuvas intensas e inundação; decretação comunicada em 18/12, 10h02; prazo de 180 dias (Painel Integrado FE-SEDEC)",vig:"180 dias (até 15/06/2027)",hom:""},
+ {m:"Paty do Alferes",ev:"16/12",dec:"Decreto nº 10.255, de 18/12/2026 — SE Nível II",cob:"COBRADE a confirmar (chuvas intensas)",fide:"a informar",etapa:"intenção comunicada às 07h43 de 17/12; REDEC 5 no município em 17/12 (15h15) orientando avaliação de danos e SE Nível II; decreto comunicado em 18/12, 19h43; prazo de 180 dias (Painel Integrado FE-SEDEC)",vig:"180 dias (até 16/06/2027)",hom:""}];
+const SE_OUT=[["Cantagalo","chuvas de 03/12 — Decreto nº 4.574/2026"],["Bom Jardim","chuvas de 12/12 — Decreto nº 5.541/2026"],["Duas Barras","Decreto nº 4.580, de 04/12/2026 (evento anterior)"],["Queimados","Decreto nº 231, de 20/12/2026 — posterior ao recorte deste painel"]];
+const SE_INT=[["Trajano de Moraes","decidiu, inicialmente, não decretar SE (REDEC 8, 17/12); vai pedir apoio do Estado para as estradas vicinais"],["Valença","REDEC 5 alinhou com a COMPDEC, em 18/12, uma eventual decretação de SE Nível II"],["Arraial do Cabo","sem intenção de SE nem de pedir ajuda humanitária (REDEC 9, 17/12)"]];
+const SE_ALL=new Set([...SEP.map(x=>x.m),...SE_OUT.map(x=>x[0])]);
 
 /* ---- Matriz ICR — Painel de Chuvas, evento de 16/12/2026 (planilha "Registros", lida em 21/12/2026) ----
    n: peso (0 a 3) em cada um dos 10 critérios, na ordem de CRIT · grau = maior nível com pelo menos 5 critérios naquele nível ou acima
@@ -940,291 +988,568 @@ const ICRC=["#98a2b3","#f29100","#d62828","#6b2fa3"], ICRL=["Abaixo do grau 1","
 const ICR_ORD=Object.keys(ICR).sort((a,b)=>ICR[b].g-ICR[a].g||ICR[b].idx-ICR[a].idx||a.localeCompare(b,"pt"));
 ICR_ORD.forEach((n,i)=>{ICR[n].pos=i+1;ICR[n].rank=i+1});
 
-/* ---- Alerta e alarme (mensagens CEMADEN-RJ / SEDEC-RJ e RDMO-H 098) ---- */
+
+/* ---- Alerta e alarme (mensagens CEMADEN-RJ / SEDEC-RJ, RDMO-H 098 e 099) ---- */
 const IDAP=[
  {tipo:"IDAP — Chuvas Intensas",alvo:"Todos os municípios não autônomos do estado",ini:T(16,13,15),fim:T(17,7),vig:"13h15 de 16/12 até 07h00 de 17/12",
-  desc:"O deslocamento de uma frente fria e o posterior transporte de umidade manterão o tempo instável, com chuva moderada, pontualmente muito forte, hoje (16/12) e amanhã (17/12). Orientação: seguir a defesa civil local e o plano de contingência municipal; emergência 193 ou 199 (ou o número da defesa civil municipal).",sms:"Previsão de chuva moderada a pontualmente muito forte hoje (16/12) e amanhã (17/12). Emergência, ligue 199."}];
-// Defesa Civil Alerta (Cell Broadcast) — todos do tipo SEVERO; cat = categoria informada na mensagem; sh = sem horário (só no RDMO-H 098)
-const CBX=(mun,t,cat,msg,desc,x={})=>Object.assign({mun,t,cat,msg,desc},x);
+  desc:"O deslocamento de uma frente fria e o posterior transporte de umidade manterão o tempo instável, com chuva moderada, pontualmente muito forte, hoje (16/12) e amanhã (17/12). Orientação: seguir a defesa civil local e o plano de contingência municipal; emergência 193 ou 199 (ou o número da defesa civil municipal).",sms:"Previsão de chuva moderada a pontualmente muito forte hoje (16/12) e amanhã (17/12). Emergência, ligue 199."},
+ {tipo:"IDAP — Chuvas Intensas",alvo:"Todos os municípios não autônomos do estado",ini:T(17,8),fim:T(18,0),vig:"08h00 de 17/12 até 00h00 de 18/12",
+  desc:"O deslocamento de uma frente fria e o posterior transporte de umidade continuarão a manter o tempo instável, com chuva moderada a forte hoje (17/12).",sms:"Mantém-se a previsão de chuva moderada a forte hoje (17/12). Emergência, ligue 199."}];
+// Defesa Civil Alerta (Cell Broadcast) — todos do tipo SEVERO; horário = "Data/horário" da mensagem do CEMADEN-RJ
+const CBX=(mun,t,cat,msg,desc)=>({mun,t,cat,msg,desc});
 const CI=m=>`Defesa Civil:DCRJ ALERTA Chuvas intensas com raios e rajadas de vento em ${m}. ABRIGUE-SE`;
 const CIP=m=>`Defesa Civil:DCRJ ALERTA Permanencia de chuvas intensas com raios e rajadas de vento em ${m}. ABRIGUE-SE`;
-const CBR=x=>({sh:"horário não informado (RDMO-H 098, até 19h)",...x});
+const ALG=m=>`DCRJ: ALERTA de alagamentos no município de ${m}. Abrigue-se. Emergência 193, 199.`;
+const dCI="Chuvas intensas com raios e rajadas de vento.", dCIP="Permanência de chuvas intensas com raios e rajadas de vento.", dALG="Alagamentos, devido às chuvas intensas.";
 const CB=[
- CBX("Carmo",T(16,13,34),"permanência de chuvas intensas",CIP("Carmo"),"Permanência de chuvas intensas com raios e rajadas de vento."),
- CBX("Sumidouro",T(16,13,43),"permanência de chuvas intensas",CIP("Sumidouro"),"Permanência de chuvas intensas com raios e rajadas de vento."),
- CBX("Duas Barras",T(16,13,45),"chuvas intensas",CIP("Duas Barras"),"Chuvas intensas com raios e rajadas de vento (a mensagem enviada fala em permanência)."),
- CBX("Cantagalo",T(16,13,49),"chuvas intensas",CIP("Cantagalo"),"Chuvas intensas com raios e rajadas de vento (a mensagem enviada fala em permanência)."),
- CBX("Bom Jardim",T(16,13,55),"chuvas intensas",CIP("Bom Jardim"),"Chuvas intensas com raios e rajadas de vento (a mensagem enviada fala em permanência)."),
- CBX("Laje do Muriaé",T(16,14,5),"permanência de chuvas intensas",CIP("Laje do Muriaé"),"Permanência de chuvas intensas com raios e rajadas de vento."),
- CBX("Guapimirim",T(16,14,17),"enxurrada",`Defesa Civil:DCRJ ALERTA Risco de enxurrada (cabeça d'água) no Rio Soberbo em Guapimirim. Banhistas, preparem-se para se retirar.`,"Chuva intensa na região da nascente do Rio Soberbo, identificada pelo Parque Nacional da Serra dos Órgãos e pelo monitoramento da Defesa Civil; orientação aos banhistas."),
- CBX("Rio das Ostras",T(16,14,19),"permanência de chuvas intensas",CIP("Rio das Ostras"),"Permanência de chuvas intensas com raios e rajadas de vento."),
- CBX("Itaperuna",T(16,14,20),"chuvas intensas",CI("Itaperuna"),"Chuvas intensas com raios e rajadas de vento."),
- CBX("Macaé",T(16,14,33),"chuvas intensas",CI("Macaé"),"Chuvas intensas com raios e rajadas de vento."),
- CBX("Magé",T(16,14,35),"permanência de chuvas intensas",CIP("Magé"),"Permanência de chuvas intensas com raios e rajadas de vento."),
- CBX("Guapimirim",T(16,14,35),"permanência de chuvas intensas",CIP("Guapimirim"),"Permanência de chuvas intensas com raios e rajadas de vento."),
- CBX("Miguel Pereira",T(16,15,0),"alagamento",`DCRJ: ALERTA de alagamento/inundação no município de Miguel Pereira. Abrigue-se. Emergência 193, 199.`,"Alagamento/inundação, devido às chuvas intensas."),
- CBX("Duque de Caxias",T(16,15,0),"alagamento",`DCRJ: ERJ ALERTA de alagamentos na região de Duque de Caxias. Abrigue-se. Emergência 193 e 199.`,"Alagamentos, devido às chuvas intensas."),
- CBX("São Gonçalo",T(16,15,5),"chuvas intensas",CI("São Gonçalo"),"Chuvas intensas com raios e rajadas de vento."),
- CBX("Silva Jardim",T(16,15,10),"permanência de chuvas intensas",CIP("Silva Jardim"),"Permanência de chuvas intensas com raios e rajadas de vento."),
- CBX("Valença",T(16,15,14),"permanência de chuvas intensas",CIP("Valença"),"Permanência de chuvas intensas com raios e rajadas de vento."),
- CBX("Rio Bonito",T(16,15,25),"alagamento",`DCRJ: ALERTA de alagamentos no município de Rio Bonito. Abrigue-se. Emergência 193, 199.`,"Alagamentos, devido às chuvas intensas."),
- CBX("Araruama",T(16,15,29),"chuvas intensas",CI("Araruama"),"Chuvas intensas com raios e rajadas de vento."),
- CBX("Tanguá",T(16,15,30),"alagamento",`DCRJ: ALERTA de alagamentos no município de Tanguá. Abrigue-se. Emergência 193, 199.`,"Alagamentos, devido às chuvas intensas."),
- CBX("Barra do Piraí",T(16,15,30),"alagamento",`DCRJ: ALERTA de alagamentos no município de Barra do Piraí. Abrigue-se. Emergência 193, 199.`,"Alagamentos, devido às chuvas intensas."),
- // só no RDMO-H 098 (34 mensagens em 31 municípios), sem horário e sem texto recebido
- ...["Saquarema","Quissamã","Nova Iguaçu","Iguaba Grande","Cabo Frio","Niterói","Rio das Flores","Vassouras"].map(m=>CBX(m,T19,"chuvas intensas","texto a informar","Chuvas intensas (RDMO-H 098).",CBR({}))),
- ...["Mendes","Engenheiro Paulo de Frontin","Armação dos Búzios","Valença"].map(m=>CBX(m,T19,"alagamento ou inundação","texto a informar","Alagamento ou inundação (RDMO-H 098).",CBR({}))),
- CBX("Barra do Piraí",T19,"deslizamento","texto a informar","Deslizamento (RDMO-H 098) — único Cell Broadcast de deslizamento do ciclo.",CBR({}))
+ CBX("Carmo",T(16,13,34),"permanência de chuvas intensas",CIP("Carmo"),dCIP),
+ CBX("Sumidouro",T(16,13,43),"permanência de chuvas intensas",CIP("Sumidouro"),dCIP),
+ CBX("Duas Barras",T(16,13,45),"chuvas intensas",CIP("Duas Barras"),dCI+" (a mensagem enviada fala em permanência)"),
+ CBX("Cantagalo",T(16,13,49),"chuvas intensas",CIP("Cantagalo"),dCI+" (a mensagem enviada fala em permanência)"),
+ CBX("Bom Jardim",T(16,13,55),"chuvas intensas",CIP("Bom Jardim"),dCI+" (a mensagem enviada fala em permanência)"),
+ CBX("Laje do Muriaé",T(16,14,5),"permanência de chuvas intensas",CIP("Laje do Muriaé"),dCIP),
+ CBX("Guapimirim",T(16,14,17),"enxurrada","Defesa Civil:DCRJ ALERTA Risco de enxurrada (cabeça d'água) no Rio Soberbo em Guapimirim. Banhistas, preparem-se para se retirar.","Chuva intensa na região da nascente do Rio Soberbo, identificada pelo Parque Nacional da Serra dos Órgãos e pelo monitoramento da Defesa Civil; orientação aos banhistas."),
+ CBX("Rio das Ostras",T(16,14,19),"permanência de chuvas intensas",CIP("Rio das Ostras"),dCIP),
+ CBX("Itaperuna",T(16,14,20),"chuvas intensas",CI("Itaperuna"),dCI),
+ CBX("Macaé",T(16,14,33),"chuvas intensas",CI("Macaé"),dCI),
+ CBX("Magé",T(16,14,35),"permanência de chuvas intensas",CIP("Magé"),dCIP),
+ CBX("Guapimirim",T(16,14,35),"permanência de chuvas intensas",CIP("Guapimirim"),dCIP),
+ CBX("Miguel Pereira",T(16,15,0),"alagamento","DCRJ: ALERTA de alagamento/inundação no município de Miguel Pereira. Abrigue-se. Emergência 193, 199.","Alagamento/inundação, devido às chuvas intensas."),
+ CBX("Duque de Caxias",T(16,15,0),"alagamento","DCRJ: ERJ ALERTA de alagamentos na região de Duque de Caxias. Abrigue-se. Emergência 193 e 199.",dALG),
+ CBX("São Gonçalo",T(16,15,5),"chuvas intensas",CI("São Gonçalo"),dCI),
+ CBX("Silva Jardim",T(16,15,10),"permanência de chuvas intensas",CIP("Silva Jardim"),dCIP),
+ CBX("Valença",T(16,15,14),"permanência de chuvas intensas",CIP("Valença"),dCIP),
+ CBX("Rio Bonito",T(16,15,25),"alagamento",ALG("Rio Bonito"),dALG),
+ CBX("Araruama",T(16,15,29),"chuvas intensas",CI("Araruama"),dCI),
+ CBX("Saquarema",T(16,15,29),"chuvas intensas",CI("Saquarema"),dCI),
+ CBX("Tanguá",T(16,15,30),"alagamento",ALG("Tanguá"),dALG),
+ CBX("Barra do Piraí",T(16,15,30),"alagamento",ALG("Barra do Piraí"),dALG),
+ CBX("Mendes",T(16,15,40),"alagamento",ALG("Mendes"),dALG),
+ CBX("Barra do Piraí",T(16,15,48),"deslizamento","ERJ ALERTA deslizamentos em Barra do Piraí. Evite areas de risco. FIQUE ATENTO e procure os Pontos de Apoio.","Acumulados em 24 h, 96 h e 30 dias, associados à chuva persistente e forte, em todo o município — o único Cell Broadcast de deslizamento de 16/12."),
+ CBX("Engenheiro Paulo de Frontin",T(16,15,50),"alagamento",ALG("Engenheiro Paulo de Frontin"),dALG),
+ CBX("Quissamã",T(16,15,50),"permanência de chuvas intensas",CIP("Quissamã"),dCIP),
+ CBX("Nova Iguaçu",T(16,16,3),"permanência de chuvas intensas",CIP("Nova Iguaçu"),dCIP),
+ CBX("Iguaba Grande",T(16,16,15),"permanência de chuvas intensas",CIP("Iguaba Grande"),dCIP),
+ CBX("Cabo Frio",T(16,16,17),"permanência de chuvas intensas",CIP("Cabo Frio"),dCIP),
+ CBX("Armação dos Búzios",T(16,16,50),"alagamento","DCRJ: ALERTA de alagamentos/inundacao no município de Armação dos Búzios. Abrigue-se. Emergência 193, 199.",dALG),
+ CBX("Valença",T(16,16,50),"alagamento",ALG("Valença"),dALG),
+ CBX("Niterói",T(16,16,58),"permanência de chuvas intensas",CIP("Niterói"),dCIP),
+ CBX("Rio das Flores",T(16,17,11),"permanência de chuvas intensas",CIP("Rio das Flores"),dCIP),
+ CBX("Vassouras",T(16,17,21),"permanência de chuvas intensas",CIP("Vassouras"),dCIP),
+ CBX("Pinheiral",T(16,21,1),"permanência de chuvas intensas",CIP("Pinheiral"),dCIP),
+ CBX("Paraíba do Sul",T(17,8,0),"inundação","DCRJ: ALERTA para permanência da inundação do Rio Paraíba do Sul no município de Paraíba do Sul. Abrigue-se. Emergência 193, 199.","Permanência da inundação do Rio Paraíba do Sul."),
+ CBX("Mendes",T(17,14,15),"inundação","DCRJ: Devido as fortes chuvas há risco de transbordo do Rio Sacra Família no municipio de Mendes. Emergencia 193 e 199.","Chuva persistente em Mendes e entorno, com risco de transbordamento do Rio Sacra Família (o RDMO-H 099 registra 14h37)."),
+ CBX("Paracambi",T(17,16,0),"deslizamento","ERJ ALERTA para deslizamentos em Paracambi. Evite areas de risco. FIQUE ATENTO e procure os Pontos de Apoio em caso de emergência, ligue 199/193","Chuva persistente, com risco de deslizamento (o RDMO-H 099 registra 16h08).")
 ];
-// alerta registrado na Matriz ICR sem mensagem recebida
+// alerta registrado só na Matriz ICR (SMS 40199), sem mensagem recebida
 const ALERTA_ICR=Object.entries(ICR).filter(([n,o])=>o.it[6].includes("SMS 40199")).map(([n])=>[n,"SMS 40199"]);
-// Toques de aviso de chuva (RDMO-H 098) — n = nº de sirenes; horários não informados
-const TOQUE=[["Teresópolis",24],["Barra do Piraí",15],["Duque de Caxias",13],["Barra Mansa",10],["Magé",9]].map(([mun,n])=>({mun,n,t:T19,sh:"horário não informado (RDMO-H 098, até 19h)",tipo:"Toque de aviso de chuva"}));
-/* ---- Risco CEMADEN-RJ (RDMO-H 098, extração de 16/12 19h18) ---- */
-const SEV_ALTA="Baixada Fluminense, Metropolitana, Sul I e Baixada Litorânea";
+// Toques de aviso de chuva (RDMO-H 098: nº de sirenes) — horários aproximados pela postagem no Painel Integrado FE-SEDEC
+const TOQUE=[
+ {mun:"Teresópolis",n:24,t:T(16,12,59),ap:1,tipo:"Toque de aviso de chuva"},
+ {mun:"Duque de Caxias",n:13,t:T(16,13,24),ap:1,tipo:"Toque de aviso de chuva"},
+ {mun:"Barra do Piraí",n:15,t:T(16,13,47),ap:1,tipo:"Toque de aviso de chuva"},
+ {mun:"Magé",n:9,t:T(16,13,47),ap:1,tipo:"Toque de aviso de chuva"},
+ {mun:"Barra Mansa",n:10,t:T(16,15,33),ap:1,tipo:"Toque de aviso de chuva"},
+ {mun:"Barra Mansa",n:2,t:T(16,22,40),tipo:"Sirenes mobilizadas"}
+];
+/* ---- Risco CEMADEN-RJ — RDMO-H 098 (16/12, extração 19h18) e 099 (17/12, extração 19h36) ---- */
+const SEV_ALTA="Baixada Fluminense, Metropolitana, Sul I e Baixada Litorânea (16/12); nenhuma REDEC em 17/12";
 const RISCO=[];
-const HID_ALTO=["Duque de Caxias","Guapimirim","Magé","Nova Iguaçu","Cachoeiras de Macacu","Itaboraí","Maricá","Niterói","São Gonçalo","Barra do Piraí","Valença","Barra Mansa","Paraíba do Sul","Miguel Pereira","Engenheiro Paulo de Frontin","Mendes","Paracambi","Rio Bonito","Silva Jardim"];
-const DES_ALTO=["Duque de Caxias","São Gonçalo","Barra do Piraí","Valença","Miguel Pereira","Rio Bonito"];
-HID_ALTO.forEach(mun=>{const d=DES_ALTO.includes(mun);const pds=mun==="Paraíba do Sul";
-  RISCO.push({mun,niv:"ALTO",tipo:d?"hidrológico e de deslizamento":"hidrológico",t:pds?T0:d?T(16,18,11):T(16,17,47),
-   upd:pds?"15/12 (classificação de 15/12, mantida)":d?"hidrológico até 17h47 · deslizamento entre 14h45 e 18h11 de 16/12":"entre 15/12 18h06 e 16/12 17h47",old:false,fim:null,fonte:"CEMADEN-RJ (RDMO-H 098)"})});
-const RISCO_EVOL="<b>16/12 (RDMO-H 098, extração das 19h18):</b> severidade meteorológica ALTA em 4 REDECs — Baixada Fluminense, Metropolitana, Sul I e Baixada Litorânea; risco hidrológico ALTO em 19 municípios (atualizações de 15/12 às 18h06 a 16/12 às 17h47) e risco de deslizamento ALTO em 6 (Duque de Caxias, São Gonçalo, Barra do Piraí, Valença, Miguel Pereira e Rio Bonito, atualizados entre 14h45 e 18h11). Quatro dos cinco municípios com toque de aviso (Barra do Piraí, Barra Mansa, Duque de Caxias e Magé) estavam em risco hidrológico ALTO. Como o RDMO-H não traz o horário de cada município, o mapa mostra o risco a partir do limite superior de cada janela (17h47 e 18h11).";
+const R098=["Duque de Caxias","Guapimirim","Magé","Nova Iguaçu","Cachoeiras de Macacu","Itaboraí","Maricá","Niterói","São Gonçalo","Barra do Piraí","Valença","Barra Mansa","Paraíba do Sul","Miguel Pereira","Engenheiro Paulo de Frontin","Mendes","Paracambi","Rio Bonito","Silva Jardim"];
+const D098=["Duque de Caxias","São Gonçalo","Barra do Piraí","Valença","Miguel Pereira","Rio Bonito"];
+const R099=["Duque de Caxias","Guapimirim","Magé","Nova Iguaçu","Itaboraí","Maricá","Niterói","São Gonçalo","Tanguá","Barra Mansa","Comendador Levy Gasparian","Rio das Flores","Três Rios","Engenheiro Paulo de Frontin","Mendes","Miguel Pereira","Carmo","Rio Bonito","Silva Jardim","Paracambi","Paraíba do Sul"];
+const FIM099=T(17,19,36);
+[...new Set([...R098,...R099])].forEach(mun=>{const a=R098.includes(mun),b=R099.includes(mun),d=D098.includes(mun);
+  const r={mun,niv:"ALTO",old:false,fonte:"CEMADEN-RJ (RDMO-H 098 e 099)"};
+  r.tipo=d?"hidrológico e de deslizamento":"hidrológico";
+  r.t=!a?T(17,18):mun==="Paraíba do Sul"?T0:d?T(16,18,11):T(16,17,47);
+  r.fim=b?null:FIM099;
+  r.upd=(a?"16/12: ALTO":"")+(a&&b?" · ":"")+(b?"17/12: ALTO":"")+(d?" (deslizamento ALTO em 16/12)":"")+(!b?" · não consta no RDMO-H 099":"");
+  if(mun==="Paracambi"){r.tipo="hidrológico e de deslizamento";r.upd="16/12: hidrológico ALTO · 17/12: hidrológico e deslizamento ALTO (15h49)"}
+  if(mun==="Paraíba do Sul"){r.niv2="MUITO ALTO";r.t2=T(17,8,10);r.upd="16/12: ALTO (classificação de 15/12) · 17/12: MUITO ALTO (Panorama nº 3494, 08h10)"}
+  RISCO.push(r)});
+const RISCO_EVOL="<b>16/12 (RDMO-H 098):</b> severidade meteorológica ALTA em 4 REDECs — Baixada Fluminense, Metropolitana, Sul I e Baixada Litorânea; risco hidrológico ALTO em 19 municípios e de deslizamento ALTO em 6 (Duque de Caxias, São Gonçalo, Barra do Piraí, Valença, Miguel Pereira e Rio Bonito). <b>17/12 (RDMO-H 099):</b> nenhuma REDEC em severidade ALTA, mas 21 municípios em risco hidrológico ALTO ou MUITO ALTO — Paraíba do Sul em MUITO ALTO (desde 08h10, com o Rio Paraíba do Sul subindo) e Paracambi também em deslizamento ALTO (15h49). Entram Tanguá, Comendador Levy Gasparian, Rio das Flores, Três Rios e Carmo; saem Cachoeiras de Macacu, Barra do Piraí e Valença. Sem o horário de cada município, o mapa usa o limite superior das janelas de atualização (17h47 e 18h11 de 16/12; 18h00 de 17/12).";
 
-/* ---- Chuva: maior acumulado por município ---- [município, mm, janela, estação / fonte, momento, mm em 1h (maior), observação] */
+/* ---- Chuva: maior acumulado por município ---- [município, mm, janela, estação / fonte, momento, mm em 1h, observação] */
 const CHUVA=[
- ["Miguel Pereira",57.0,"1 h","Painel Integrado CEMADEN-RJ/SEDEC — chuva MUITO FORTE",T(16,15,5),57.0,"40,4 mm/1 h em leitura anterior (chuva FORTE); horário das leituras aproximado"],
- ["Rio Bonito",53,"1 h","Matriz ICR (Painel de Chuvas) — chuva muito forte",T19,53,"horário não informado"],
- ["Duque de Caxias",50,"1 h","Matriz ICR (Painel de Chuvas) — chuva muito forte",T19,50,"Painel Integrado CEMADEN-RJ/SEDEC: 30,6 · 42,6 · 43,8 mm/1 h (chuva FORTE) à tarde"],
- ["Valença",50,"1 h","Matriz ICR (Painel de Chuvas)",T19,50,"horário não informado"],
+ ["Paracambi",79,"4 h","BNH de Cima — Prefeitura de Paracambi / REDEC 6",T(16,21,8),null,"63,9 mm na Raia, 59 mm no Centro, 55,6 mm em São Lourenço e 44,7 mm na Cascata no mesmo período (tarde de 16/12)"],
+ ["Barra Mansa",70,"poucas horas","Flash FE-SEDEC (17/12, 05h06)",T(16,18),null,"quase 50 mm em 30 min no fim da tarde; 23,8 mm em 15 min (Painel Integrado CEMADEN-RJ/SEDEC); 39 mm em 6 h no Flash das 18h04; horário aproximado"],
+ ["Paty do Alferes",60,"pouco tempo","Flash FE-SEDEC (16/12, 17h31) — “mais de 60 mm”",T(16,17,31),null,"valor mínimo informado; horário da chuva não informado"],
+ ["Miguel Pereira",57.0,"1 h","Painel Integrado CEMADEN-RJ/SEDEC — chuva MUITO FORTE",T(16,15,5),57.0,"40,4 mm/1 h em leitura anterior; horário aproximado"],
+ ["Rio Bonito",55.8,"1 h","Painel Integrado CEMADEN-RJ/SEDEC — chuva MUITO FORTE",T(16,16,30),55.8,"53,4 mm/1 h em leitura anterior; horário aproximado"],
+ ["Duque de Caxias",51.4,"1 h","Painel Integrado CEMADEN-RJ/SEDEC — chuva MUITO FORTE",T(16,15,45),51.4,"30,6 · 42,6 · 43,8 mm/1 h antes; horário aproximado"],
+ ["Valença",50.2,"1 h","Painel Integrado CEMADEN-RJ/SEDEC — chuva MUITO FORTE",T(16,16,45),50.2,"horário aproximado"],
+ ["São Gonçalo",50.2,"1 h","Painel Integrado CEMADEN-RJ/SEDEC — chuva MUITO FORTE",T(16,17,45),50.2,"45,6 e 43,8 mm/1 h em leituras próximas; horário aproximado"],
+ ["Rio de Janeiro",43,"≈15 h","Alerta Rio — Grajaú-Jacarepaguá (14h20 de 16/12 a 05h15 de 17/12)",T(17,5,15),null,"40,6 mm em Jacarepaguá/Tanque no mesmo período"],
+ ["Vassouras",38,"6 h","Flash FE-SEDEC (16/12, 17h44)",T(16,17,44),null,""],
+ ["Resende",30.8,"1 h","Painel Integrado CEMADEN-RJ/SEDEC — chuva FORTE",T(16,19),30.8,"horário aproximado"],
+ ["Niterói",30.2,"1 h","Painel Integrado CEMADEN-RJ/SEDEC — Pé Pequeno (DC Niterói)",T(16,17,10),30.2,"horário aproximado"],
+ ["Saquarema",29.2,"1 h","Painel Integrado CEMADEN-RJ/SEDEC (INMET) — chuva FORTE",T(17,6),29.2,"horário aproximado"],
+ ["Engenheiro Paulo de Frontin",27.9,"1 h","Painel Integrado CEMADEN-RJ/SEDEC — chuva FORTE",T(16,18,45),27.9,"horário aproximado"],
+ ["Itatiaia",27.0,"1 h","Painel Integrado CEMADEN-RJ/SEDEC — chuva FORTE",T(16,21,15),27.0,"horário aproximado"],
  ["Barra do Piraí",21.6,"15 min","Painel Integrado CEMADEN-RJ/SEDEC — chuva FORTE",T(16,15,15),null,"horário aproximado"]
 ];
 CHUVA.sort((a,b)=>b[1]-a[1]);
 const CHUVA_M={}; CHUVA.forEach(r=>CHUVA_M[r[0]]=r);
-// Destaques do Painel Integrado de Monitoramento CEMADEN-RJ — [momento, aproximado?, município, valor, janela, classificação, fonte]
-// as imagens chegaram encaminhadas, sem o horário da leitura: momentos aproximados pela ordem das mensagens (entre o Flash das 14h50 e o vento das 15h09)
+const CHUVA_1H=CHUVA.filter(c=>c[2]==="1 h").sort((a,b)=>b[1]-a[1]);
+// Destaques do Painel Integrado de Monitoramento CEMADEN-RJ/SEDEC — as imagens chegaram encaminhadas, sem o horário da leitura:
+// momentos aproximados pela ordem das mensagens entre registros com horário (Flash das 14h50, vento das 15h09, 16h10, 17h16 e 21h33)
 const PLUV=[
- [T(16,14,45),true,"Duque de Caxias","30,6 mm","1 h","FORTE","Painel Integrado CEMADEN-RJ/SEDEC (todas as fontes, menos DCM/Wunderground)"],
- [T(16,14,50),true,"Miguel Pereira","40,4 mm","1 h","FORTE","Painel Integrado CEMADEN-RJ/SEDEC (CEMADEN)"],
- [T(16,14,55),true,"Duque de Caxias e Magé","42,6 mm (Duque de Caxias)","1 h","FORTE","Painel Integrado CEMADEN-RJ/SEDEC"],
- [T(16,15,5),true,"Miguel Pereira","57,0 mm","1 h","MUITO FORTE","Painel Integrado CEMADEN-RJ/SEDEC (todas as fontes, menos DCM/Wunderground)"],
- [T(16,15,15),true,"Duque de Caxias, Magé e Barra do Piraí","43,8 mm (Duque de Caxias)","1 h","FORTE","Painel Integrado CEMADEN-RJ/SEDEC"],
- [T(16,15,15),true,"Barra do Piraí","21,6 mm","15 min","FORTE","Painel Integrado CEMADEN-RJ/SEDEC"],
- [T19,false,"Valença","50 mm","1 h","—","Matriz ICR"],
- [T19,false,"Duque de Caxias","50 mm","1 h","muito forte","Matriz ICR"],
- [T19,false,"Rio Bonito","53 mm","1 h","muito forte","Matriz ICR"]
+ [T(16,14,45),true,"Duque de Caxias","30,6 mm","1 h","FORTE","Painel Integrado CEMADEN-RJ/SEDEC"],
+ [T(16,14,50),true,"Miguel Pereira","40,4 mm","1 h","FORTE","Painel Integrado (CEMADEN)"],
+ [T(16,14,55),true,"Duque de Caxias e Magé","42,6 mm (Duque de Caxias)","1 h","FORTE","Painel Integrado (CEMADEN-RJ)"],
+ [T(16,15,5),true,"Miguel Pereira","57,0 mm","1 h","MUITO FORTE","Painel Integrado CEMADEN-RJ/SEDEC"],
+ [T(16,15,15),true,"Duque de Caxias, Magé e Barra do Piraí","43,8 mm (Duque de Caxias) · 21,6 mm em 15 min (Barra do Piraí)","1 h / 15 min","FORTE","Painel Integrado (CEMADEN-RJ)"],
+ [T(16,15,45),true,"Duque de Caxias","51,4 mm","1 h","MUITO FORTE","Painel Integrado CEMADEN-RJ/SEDEC"],
+ [T(16,16,0),true,"Rio Bonito e Duque de Caxias","53,4 mm (Rio Bonito)","1 h","MUITO FORTE","Painel Integrado CEMADEN-RJ/SEDEC"],
+ [T(16,16,30),true,"Rio Bonito · Barra Mansa","55,8 mm (Rio Bonito) · 23,8 mm em 15 min (Barra Mansa)","1 h / 15 min","MUITO FORTE","Painel Integrado CEMADEN-RJ/SEDEC"],
+ [T(16,16,45),true,"Valença","50,2 mm","1 h","MUITO FORTE","Painel Integrado CEMADEN-RJ/SEDEC"],
+ [T(16,17,10),true,"Niterói — Pé Pequeno","30,2 mm","1 h","FORTE","Painel Integrado (DC Niterói)"],
+ [T(16,17,30),true,"São Gonçalo, Barra Mansa, Niterói, Paracambi e outras","45,6 mm (São Gonçalo)","1 h","FORTE","Painel Integrado CEMADEN-RJ/SEDEC"],
+ [T(16,17,45),true,"São Gonçalo","50,2 mm","1 h","MUITO FORTE","Painel Integrado CEMADEN-RJ/SEDEC"],
+ [T(16,18,0),true,"São Gonçalo, Niterói, Angra dos Reis, Itaboraí e outras","43,8 mm (São Gonçalo)","1 h","FORTE","Painel Integrado CEMADEN-RJ/SEDEC"],
+ [T(16,18,30),true,"Duque de Caxias, Maricá, Belford Roxo, Niterói e outras","17,8 mm (Duque de Caxias)","1 h","moderada","Painel Integrado CEMADEN-RJ/SEDEC"],
+ [T(16,18,45),true,"Engenheiro Paulo de Frontin","27,9 mm","1 h","FORTE","Painel Integrado CEMADEN-RJ/SEDEC"],
+ [T(16,19,0),true,"Resende, Engenheiro Paulo de Frontin e Barra Mansa","30,8 mm (Resende) · 22,4 mm em 15 min (Barra Mansa)","1 h / 15 min","FORTE","Painel Integrado CEMADEN-RJ/SEDEC"],
+ [T(16,21,15),true,"Itatiaia","27,0 mm","1 h","FORTE","Painel Integrado CEMADEN-RJ/SEDEC"],
+ [T(17,5,30),true,"Niterói, Rio de Janeiro, Maricá e Nova Iguaçu","22,8 mm (Niterói)","1 h","moderada","Painel Integrado CEMADEN-RJ/SEDEC"],
+ [T(17,6,0),true,"Saquarema","29,2 mm","1 h","FORTE","Painel Integrado (INMET)"],
+ [T19,false,"Valença · Duque de Caxias · Rio Bonito","50 · 50 · 53 mm/h","1 h","muito forte (DC e RB)","Matriz ICR"]
 ];
-// Rios e córregos (relatos e alertas)
+// Rios e córregos (relatos, alertas e leituras)
 const HIDRO=[
- {mun:"Guapimirim",est:"Rio Soberbo — região da nascente (Parque Nacional da Serra dos Órgãos)",rio:"Rio Soberbo",ant:"—",ult:"Risco de enxurrada (cabeça d’água) — Cell Broadcast às 14h17 orienta banhistas a se preparar para sair",d:"—",tend:"atenção",t:T(16,14,17),fonte:"CEMADEN-RJ / PARNASO (Cell Broadcast)"},
- {mun:"Três Rios",est:"(local a informar)",rio:"a informar",ant:"—",ult:"Inundação ou enxurrada registrada na Matriz ICR (peso 3)",d:"—",tend:"atenção",t:T19,fonte:"Painel de Chuvas — Matriz ICR"},
- {mun:"Paty do Alferes",est:"(local a informar)",rio:"a informar",ant:"—",ult:"Inundação ou enxurrada registrada na Matriz ICR (peso 3)",d:"—",tend:"atenção",t:T19,fonte:"Painel de Chuvas — Matriz ICR"}
+ {mun:"Guapimirim",est:"Rio Soberbo — região da nascente (PARNASO)",rio:"Rio Soberbo",ant:"—",ult:"Risco de cabeça d’água: a Defesa Civil Municipal emitiu alerta de enxurrada às 14h15, com retirada de banhistas, válido até 20h55; Cell Broadcast estadual às 14h17",d:"—",tend:"atenção",t:T(16,14,15),fonte:"Defesa Civil de Guapimirim · CEMADEN-RJ"},
+ {mun:"Vassouras",est:"Santa Amália — túnel sob a BR-393",rio:"córrego de Santa Amália",ant:"—",ult:"Córrego transbordou e tomou o túnel sob a BR-393, impedindo a passagem; BR-393 alagada no trevo Mendes–Vassouras–Barra do Piraí",d:"—",tend:"transbordo",t:T(16,16,31),fonte:"Interior no Papo (16h31 a 17h16) · Flash FE-SEDEC 17h44"},
+ {mun:"Paty do Alferes",est:"Recanto (entre Paty e Avelar)",rio:"rio do Recanto e Rio do Saco",ant:"—",ult:"Rio cheio no Recanto — moradores da beira do rio avisados para sair de casa, com a água prevista para chegar em 1 h a 1h30; Rio do Saco também cheio",d:"—",tend:"subindo",t:T(16,17,31),fonte:"Flash FE-SEDEC 17h31"},
+ {mun:"Paracambi",est:"Rio dos Macacos · estação de Lages",rio:"Rio dos Macacos",ant:"—",ult:"3,20 m às 17h45 e 3,39 m em Lages às 17h51, com redução progressiva depois; agravamento da erosão nas margens, com risco para moradias e vias",d:"—",tend:"descendo",t:T(16,17,51),fonte:"Prefeitura de Paracambi · REDEC 6"},
+ {mun:"Duque de Caxias",est:"Ponte de Ferro",rio:"Rio Capivari",ant:"—",ult:"3,90 m, acima da cota de transbordo de 3,80 m (SisGeO: inundação fluvial às 20h28 de 16/12)",d:"—",tend:"transbordo",t:T(16,20,28),fonte:"Flash FE-SEDEC (09h de 17/12) · SisGeO"},
+ {mun:"Barra Mansa",est:"Rio Barra Mansa e Rio Paraíba do Sul",rio:"Rio Barra Mansa · Rio Paraíba do Sul",ant:"alerta extremo de transbordamento do Rio Barra Mansa (noite de 16/12, até 00h50)",ult:"02h33 de 17/12: os dois rios transbordaram — Paraíba do Sul em 4,37 m e subindo; Barra Mansa estabilizado em 2,71 m, com represamento dos rios Bananal e Bocaina; alerta severo de inundação até 13h de 17/12",d:"—",tend:"transbordo",t:T(17,2,33),fonte:"Defesa Civil de Barra Mansa (via Girovisto) · Flash FE-SEDEC 05h06"},
+ {mun:"Rio de Janeiro",est:"Estrada André Rocha — Taquara/Jacarepaguá",rio:"rio local (nome não informado)",ant:"—",ult:"Casas cederam e criaram barreira para a água que transbordou do rio; nível acima de 1,5 m em alguns pontos (ocorrência das 07h21)",d:"—",tend:"transbordo",t:T(17,7,21),fonte:"SisGeO C20260333779 · Flash FE-SEDEC"},
+ {mun:"Paraíba do Sul",est:"Rio Paraíba do Sul",rio:"Rio Paraíba do Sul",ant:"—",ult:"Permanência da inundação do Rio Paraíba do Sul — Cell Broadcast às 08h00 de 17/12; risco hidrológico MUITO ALTO",d:"—",tend:"transbordo",t:T(17,8),fonte:"CEMADEN-RJ"},
+ {mun:"Três Rios",est:"Pontes do SESI, do Clube Independência e da Ilha do Sola",rio:"Rio Paraíba do Sul",ant:"—",ult:"Três pontes interditadas por precaução, pela elevação do nível do rio (Defesa Civil de Três Rios)",d:"—",tend:"subindo",t:T(17,10,30),fonte:"Flash FE-SEDEC 10h30 de 17/12"},
+ {mun:"Mendes",est:"Rio Sacra Família",rio:"Rio Sacra Família",ant:"—",ult:"Risco de transbordo — Cell Broadcast de inundação às 14h15 de 17/12",d:"—",tend:"atenção",t:T(17,14,15),fonte:"CEMADEN-RJ"}
 ];
-// reservatórios (ANA/SAR) — referência 15/12/2026 (RDMO-H 098) [nome, município/bacia, %, método, status]
-const RES=[["Anta","Sapucaia / Paraíba do Sul","~61,1","cota","Normal (aprox.)"],["Fontes","Piraí / Paraíba do Sul","~100,0","cota","Normal (aprox.)"],["Funil","Itatiaia / Paraíba do Sul","65,02","volume útil","Normal"],["Ilha Pombos","Carmo / Paraíba do Sul","~44,0","cota","Normal (aprox.)"],["Lajes","Rio Claro / Paraíba do Sul","85,15","volume útil","Normal"],["Nilo Peçanha","Piraí / Paraíba do Sul","~5,1","cota","Atenção (aprox.)"],["Pereira Passos","Piraí / Paraíba do Sul","~52,2","cota","Normal (aprox.)"],["Rosal","Bom Jesus do Itabapoana / Itabapoana","~42,6","cota","Normal (aprox.)"],["Santa Cecília","Barra do Piraí / Paraíba do Sul","89,96","volume útil","Normal"],["Santana","Piraí / Paraíba do Sul","42,31","volume útil","Normal"],["Tocos","Piraí / Paraíba do Sul","47,70","volume útil","Normal"],["Vigário","Piraí / Paraíba do Sul","70,97","volume útil","Normal"]];
+// reservatórios (ANA/SAR) — RDMO-H 099, referência 16/12/2026 [nome, município/bacia, %, método, status]
+const RES=[["Anta","Sapucaia / Paraíba do Sul","~11,1","cota","Atenção (aprox.)"],["Fontes","Piraí / Paraíba do Sul","~0,0","cota","Atenção (aprox.)"],["Funil","Itatiaia / Paraíba do Sul","65,02","volume útil","Normal"],["Ilha Pombos","Carmo / Paraíba do Sul","~52,6","cota","Normal (aprox.)"],["Lajes","Rio Claro / Paraíba do Sul","84,77","volume útil","Normal"],["Nilo Peçanha","Piraí / Paraíba do Sul","~26,9","cota","Normal (aprox.)"],["Pereira Passos","Piraí / Paraíba do Sul","~68,7","cota","Normal (aprox.)"],["Rosal","Bom Jesus do Itabapoana / Itabapoana","~17,6","cota","Atenção (aprox.)"],["Santa Cecília","Barra do Piraí / Paraíba do Sul","96,06","volume útil","Normal"],["Santana","Piraí / Paraíba do Sul","39,42","volume útil","Atenção"],["Tocos","Piraí / Paraíba do Sul","38,29","volume útil","Atenção"],["Vigário","Piraí / Paraíba do Sul","74,81","volume útil","Normal"]];
 const RNN=[], RNN_HL={};
-// rajadas (INMET, RDMO-H 098) — [estação, REDEC, km/h, observação]
-const VENTO=[["Resende (A609)","Sul I",76.7,"vento forte; maior rajada do ciclo"],["Campos dos Goytacazes (A607)","Norte",72.4,"vento forte"],["Cambuci (A604)","Noroeste",60.1,"vento forte"],["Valença (A611)","Sul I",58.7,"vento forte; risco hidrológico e de deslizamento ALTO"],["Pico do Couto (A610)","Serrana I",56.9,"vento forte"],["Seropédica – Ecologia Agrícola (A601)","Sul II",55.4,"vento forte"],["Niterói (A627)","Metropolitana",46.8,""],["Macaé (A608)","Baixada Litorânea",40.7,""],["Paty do Alferes – Avelar (A637)","Sul I",36.4,""],["Arraial do Cabo (A606)","Baixada Litorânea",34.6,""],["Saquarema – Sampaio Correia (A667)","Baixada Litorânea",33.8,""],["Duque de Caxias – Xerém (A603)","Baixada Fluminense",32.8,""]];
-
-/* ---- Ocorrências SisGeO/CBMERJ (RDMO-H 098, 16/12, 00h–19h) ----
-   [município, REDEC, tipo, local, despacho, fechamento (null = aberta), nota]
-   O RDMO-H agrupa por município: quando há mais de uma ocorrência, informa a faixa despacho → fechamento e os horários das abertas, sem ligar subtipo a horário. */
-const FX=(a,b,k)=>`${k} fechadas entre ${a} (1º despacho) e ${b} (último fechamento); horários individuais não informados`;
-const AB="aberta — o RDMO-H não liga o subtipo a cada horário";
-const SIS_ALL=[
- ["Barra do Piraí","SUL I","CA","Corte de árvore — sobre edificação",T(16,0,23),T(16,13,4),FX("00h23","13h04",3)+"; antes do IDAP"],
- ["Barra do Piraí","SUL I","CA","Corte de árvore — sobre edificação",T(16,0,23),T(16,13,4),FX("00h23","13h04",3)],
- ["Barra do Piraí","SUL I","CA","Corte de árvore — sobre edificação",T(16,0,23),T(16,13,4),FX("00h23","13h04",3)],
- ["Barra do Piraí","SUL I","DD","Deslizamento de terra",T(16,17,32),null,"aberta; município em risco de deslizamento ALTO"],
- ["Nova Iguaçu","BAIXADA FLUMINENSE","CA","Corte de árvore — sobre edificação",T(16,5,37),null,AB],
- ["Nova Iguaçu","BAIXADA FLUMINENSE","CA","Corte de árvore — risco iminente",T(16,9,3),null,AB],
- ["Nova Iguaçu","BAIXADA FLUMINENSE","CA","Corte de árvore — sobre edificação",T(16,13,16),T(16,14,50)],
- ["Magé","BAIXADA FLUMINENSE","CA","Corte de árvore — sobre edificação",T(16,8,24),T(16,11,24),"antes do IDAP"],
- ["Rio de Janeiro","CAPITAL","CA","Corte de árvore — sobre edificação",T(16,9,26),T(16,16,25),FX("09h26","16h25",3)],
- ["Rio de Janeiro","CAPITAL","CA","Corte de árvore — sobre edificação",T(16,9,26),T(16,16,25),FX("09h26","16h25",3)],
- ["Rio de Janeiro","CAPITAL","CA","Corte de árvore — sobre edificação",T(16,9,26),T(16,16,25),FX("09h26","16h25",3)],
- ["Rio de Janeiro","CAPITAL","CA","Corte de árvore — outros",T(16,14,10),null,AB+" (14h10, 15h10 e 17h54)"],
- ["Rio de Janeiro","CAPITAL","DD","Ameaça de desabamento",T(16,15,10),null,AB+" (14h10, 15h10 e 17h54)"],
- ["Rio de Janeiro","CAPITAL","CA","Corte de árvore — risco iminente",T(16,17,54),null,AB+" (14h10, 15h10 e 17h54)"],
- ["Belford Roxo","BAIXADA FLUMINENSE","CA","Corte de árvore — via pública",T(16,9,34),null,AB+" (09h34, 13h16 e 14h40)"],
- ["Belford Roxo","BAIXADA FLUMINENSE","CA","Corte de árvore — via pública",T(16,13,16),null,AB+" (09h34, 13h16 e 14h40)"],
- ["Belford Roxo","BAIXADA FLUMINENSE","CA","Corte de árvore — sobre edificação",T(16,14,40),null,AB+" (09h34, 13h16 e 14h40)"],
- ["Japeri","SUL II","CA","Corte de árvore — risco iminente",T(16,13,7),null,"aberta"],
- ["Paraíba do Sul","SUL I","CA","Corte de árvore — via pública",T(16,13,54),T(16,14,49)],
- ["Cantagalo","SERRANA II","CA","Corte de árvore — via pública",T(16,14,21),T(16,16,19),FX("14h21","16h19",2)],
- ["Cantagalo","SERRANA II","CA","Corte de árvore — via pública",T(16,14,21),T(16,16,19),FX("14h21","16h19",2)],
- ["Santo Antônio de Pádua","NOROESTE","CA","Corte de árvore — via pública",T(16,14,26),T(16,17,53),FX("14h26","17h53",2)],
- ["Santo Antônio de Pádua","NOROESTE","CA","Corte de árvore — via pública",T(16,14,26),T(16,17,53),FX("14h26","17h53",2)],
- ["Itaperuna","NOROESTE","CA","Corte de árvore — via pública",T(16,14,36),T(16,18,6),FX("14h36","18h06",2)],
- ["Itaperuna","NOROESTE","CA","Corte de árvore — via pública",T(16,14,36),T(16,18,6),FX("14h36","18h06",2)],
- ["Cachoeiras de Macacu","METROPOLITANA","CA","Corte de árvore — via pública",T(16,14,37),T(16,16,45)],
- ["Itaboraí","METROPOLITANA","CA","Corte de árvore — sobre edificação",T(16,14,45),T(16,15,18)],
- ["Trajano de Moraes","SERRANA II","CA","Corte de árvore — via pública",T(16,14,56),T(16,16,17)],
- ["Vassouras","SUL I","CA","Corte de árvore — sobre veículo",T(16,15,6),T(16,15,51)],
- ["Miracema","NOROESTE","CA","Corte de árvore — via pública",T(16,15,9),T(16,16,33)],
- ["Miguel Pereira","SUL II","CA","Corte de árvore — via pública",T(16,15,30),T(16,16,48),FX("15h30","16h48",3)],
- ["Miguel Pereira","SUL II","CA","Corte de árvore — via pública",T(16,15,30),T(16,16,48),FX("15h30","16h48",3)],
- ["Miguel Pereira","SUL II","CA","Corte de árvore — outros",T(16,15,30),T(16,16,48),FX("15h30","16h48",3)],
- ["Miguel Pereira","SUL II","DD","Deslizamento/desabamento — outros",T(16,17,31),null,AB+" (a aberta é das 17h31)"],
- ["Queimados","SUL II","CA","Corte de árvore — sobre edificação",T(16,15,42),T(16,16,41)],
- ["Carmo","SERRANA I","CA","Corte de árvore — via pública",T(16,15,42),null,"aberta"],
- ["São Fidélis","NOROESTE","CA","Corte de árvore — via pública",T(16,15,59),T(16,17,32),FX("15h59","17h32",2)],
- ["São Fidélis","NOROESTE","CA","Corte de árvore — via pública",T(16,15,59),T(16,17,32),FX("15h59","17h32",2)],
- ["Cardoso Moreira","NOROESTE","CA","Corte de árvore — via pública",T(16,16,5),T(16,16,44)],
- ["Barra Mansa","SUL I","CA","Corte de árvore — sobre edificação",T(16,16,13),null,"aberta"],
- ["Niterói","METROPOLITANA","CA","Corte de árvore — sobre edificação",T(16,16,16),T(16,17,6)],
- ["Campos dos Goytacazes","NORTE","CA","Corte de árvore — via pública",T(16,16,43),T(16,16,55)],
- ["Paracambi","SUL II","CA","Corte de árvore — risco iminente",T(16,16,48),null,AB],
- ["Paracambi","SUL II","CA","Corte de árvore — via pública",T(16,18,20),T(16,18,37),"o RDMO-H informa o despacho às 18h20, após o fim declarado dos registros (18h12)"],
- ["Santa Maria Madalena","SERRANA II","CA","Corte de árvore — via pública",T(16,17,2),T(16,19,3)],
- ["Duque de Caxias","BAIXADA FLUMINENSE","DD","Deslizamento de terra",T(16,17,16),null,"aberta; município em risco hidrológico e de deslizamento ALTO"],
- ["Sumidouro","SERRANA I","CA","Corte de árvore — via pública",T(16,17,16),null,"aberta"],
- ["Valença","SUL I","DD","Deslizamento de terra",T(16,17,26),T(16,18,41),"município em risco hidrológico e de deslizamento ALTO"]
+// rajadas (INMET) — [estação, REDEC, km/h, observação]
+const VENTO=[["Resende (A609)","Sul I",76.7,"16/12 · vento forte; maior rajada do evento"],["Campos dos Goytacazes (A607)","Norte",72.4,"16/12 · vento forte (44,6 km/h em 17/12)"],["Cambuci (A604)","Noroeste",60.1,"16/12 · vento forte"],["Valença (A611)","Sul I",58.7,"16/12 · vento forte"],["Pico do Couto (A610)","Serrana I",56.9,"16/12 · vento forte"],["Seropédica – Ecologia Agrícola (A601)","Sul II",55.4,"16/12 · vento forte"],["Niterói (A627)","Metropolitana",46.8,"16/12"],["Arraial do Cabo (A606)","Baixada Litorânea",42.5,"17/12 (34,6 km/h em 16/12)"],["Macaé (A608)","Baixada Litorânea",40.7,"16/12"],["Nova Friburgo – Salinas (A624)","Serrana II",38.2,"17/12"],["Paty do Alferes – Avelar (A637)","Sul I",36.4,"16/12"],["Saquarema – Sampaio Correia (A667)","Baixada Litorânea",33.8,"16/12"],["Duque de Caxias – Xerém (A603)","Baixada Fluminense",32.8,"16/12"]];
+// energia elétrica (ANEEL, via Flashes FE-SEDEC) — [momento, total de UCs sem energia, destaques]
+const ENERGIA=[
+ [T(16,15,24),"56.292 UCs em 88 municípios","Carmo 8.554 (94,07% — situação mais crítica) · Rio de Janeiro 7.978 · Duque de Caxias 7.051 · Paraíba do Sul 5.408 (26,58%) · Nova Iguaçu 3.717 · Magé 3.003 · São Gonçalo 2.191 · Paraty 1.820 · Belford Roxo 1.408 · Barra do Piraí 1.301"],
+ [T(16,19,20),"152.191 UCs","Engenheiro Paulo de Frontin 5.977 (87,68%) e Santa Maria Madalena 4.284 (74,39%) em situação crítica · Rio de Janeiro 10.516 · Petrópolis 9.555 · São Gonçalo 9.020 · Campos dos Goytacazes 7.595 · Belford Roxo 5.988 · Nova Iguaçu 5.501 · Araruama 5.341 · Duque de Caxias 5.324 · Armação dos Búzios 4.947 (16,03%) · Valença 4.714 (12,97%)"],
+ [T(17,4,20),"43.476 UCs (−71,4%)","Ainda alterados: Santa Maria Madalena 69,96% · Trajano de Moraes 23,45% · Armação dos Búzios 6,23% · Duas Barras 6,15%. Restabelecidos: Engenheiro Paulo de Frontin (87,68% → 1,47%), São José de Ubá (70,75% → 3,63%), São Sebastião do Alto (34,07% → 1,09%), Itaocara (18,15% → 1,00%) e Cantagalo (17,60% → 2,70%)"]
 ];
-const SIS_TIPO={CA:["Corte de árvore","#2e7d32"],DD:["Deslizamento/Desabamento","#8d6e63"],AL:["Alagamento/Inundação","#0097a7"],SAL:["Salvamento","#1565c0"]};
+const SIS_ALL=[
+ ["Barra do Piraí","SUL I","DD","Deslizamento de terra",T(16,0,23),true,"C20260332764 · o RDMO-H 098 classifica o despacho das 00h23 como corte de árvore sobre edificação; antes do IDAP"],
+ ["Nova Iguaçu","BAIXADA FLUMINENSE","CA","Corte de árvore — sobre edificação",T(16,5,37),true,"C20260332834"],
+ ["Magé","BAIXADA FLUMINENSE","CA","Corte de árvore — sobre edificação",T(16,8,22),true,"C20260332909"],
+ ["Barra do Piraí","SUL I","CA","Corte de árvore — sobre edificação",T(16,8,26),true,"C20260332913"],
+ ["Nova Iguaçu","BAIXADA FLUMINENSE","CA","Corte de árvore — sobre edificação",T(16,9,3),true,"C20260332950"],
+ ["Rio de Janeiro","CAPITAL","CA","Corte de árvore — risco iminente de queda",T(16,9,26),true,"C20260332969"],
+ ["Belford Roxo","BAIXADA FLUMINENSE","CA","Corte de árvore — sobre edificação",T(16,9,34),true,"C20260332986"],
+ ["Rio de Janeiro","CAPITAL","CA","Corte de árvore — sobre edificação",T(16,9,40),true,"C20260332994"],
+ ["Barra do Piraí","SUL I","CA","Corte de árvore — sobre edificação",T(16,11,56),true,"C20260333121"],
+ ["Nova Iguaçu","BAIXADA FLUMINENSE","CA","Corte de árvore — sobre edificação",T(16,13,15),true,"C20260333191"],
+ ["Belford Roxo","BAIXADA FLUMINENSE","CA","Corte de árvore — sobre edificação",T(16,13,16),true,"C20260333192"],
+ ["Paraíba do Sul","SUL I","CA","Corte de árvore — via pública",T(16,13,53),true,"C20260333232"],
+ ["Cantagalo","SERRANA II","CA","Corte de árvore — via pública",T(16,14,21),true,"C20260333255"],
+ ["Santo Antônio de Pádua","NOROESTE","CA","Corte de árvore — via pública",T(16,14,26),true,"C20260333258"],
+ ["Itaperuna","NOROESTE","CA","Corte de árvore — via pública",T(16,14,36),true,"C20260333274"],
+ ["Cachoeiras de Macacu","METROPOLITANA","CA","Corte de árvore — via pública",T(16,14,37),true,"C20260333276"],
+ ["Belford Roxo","BAIXADA FLUMINENSE","CA","Corte de árvore — via pública",T(16,14,40),true,"C20260333282"],
+ ["Itaboraí","METROPOLITANA","CA","Corte de árvore — sobre edificação",T(16,14,45),true,"C20260333296"],
+ ["Trajano de Moraes","SERRANA II","CA","Corte de árvore — via pública",T(16,14,56),true,"C20260333311"],
+ ["Vassouras","SUL I","CA","Corte de árvore — sobre veículo (sem vítimas)",T(16,15,5),true,"C20260333320"],
+ ["Miracema","NOROESTE","CA","Corte de árvore — via pública",T(16,15,9),true,"C20260333323"],
+ ["Rio de Janeiro","CAPITAL","CA","Corte de árvore — sobre edificação",T(16,15,10),true,"C20260333326"],
+ ["Rio de Janeiro","CAPITAL","DD","Ameaça de desabamento de edificação",T(16,15,29),true,"C20260333342"],
+ ["Miguel Pereira","SUL II","CA","Corte de árvore — via pública",T(16,15,30),true,"C20260333343"],
+ ["Cantagalo","SERRANA II","CA","Corte de árvore — via pública",T(16,15,35),true,"C20260333348"],
+ ["Carmo","SERRANA I","CA","Corte de árvore — via pública",T(16,15,42),true,"C20260333353"],
+ ["Queimados","SUL II","CA","Corte de árvore — sobre edificação",T(16,15,42),true,"C20260333354"],
+ ["Cardoso Moreira","NOROESTE","CA","Corte de árvore — via pública",T(16,15,45),true,"C20260333376"],
+ ["Miguel Pereira","SUL II","CA","Corte de árvore — outros",T(16,15,46),true,"C20260333359"],
+ ["Miguel Pereira","SUL II","DD","Outros",T(16,15,57),true,"C20260333370"],
+ ["São Fidélis","NOROESTE","CA","Corte de árvore — via pública",T(16,15,59),true,"C20260333371"],
+ ["São José de Ubá","NOROESTE","CA","Corte de árvore — via pública",T(16,16,8),true,"C20260333400"],
+ ["Niterói","METROPOLITANA","CA","Corte de árvore — sobre edificação",T(16,16,16),true,"C20260333390"],
+ ["São Fidélis","NOROESTE","CA","Corte de árvore — via pública",T(16,16,24),true,"C20260333401"],
+ ["Campos dos Goytacazes","NORTE","CA","Corte de árvore — via pública",T(16,16,43),true,"C20260333416"],
+ ["Paracambi","SUL II","CA","Corte de árvore — risco iminente de queda",T(16,16,48),true,"C20260333422"],
+ ["Santo Antônio de Pádua","NOROESTE","CA","Corte de árvore — via pública",T(16,16,52),true,"C20260333425"],
+ ["Santa Maria Madalena","SERRANA II","CA","Corte de árvore — via pública",T(16,17,2),true,"C20260333436"],
+ ["Sumidouro","SERRANA I","CA","Corte de árvore — via pública",T(16,17,16),true,"C20260333449"],
+ ["Duque de Caxias","BAIXADA FLUMINENSE","DD","Deslizamento de terra",T(16,17,16),true,"C20260333450 · Taquara (R. Dois, 28): deslizamento atingiu uma casa, com 12 animais a resgatar; o único morador já estava fora (CEstAD)"],
+ ["Trajano de Moraes","SERRANA II","CA","Corte de árvore — via pública",T(16,17,21),true,"C20260333457"],
+ ["Valença","SUL I","DD","Deslizamento de terra",T(16,17,25),true,"C20260333463 · RJ-143 (Valença–Juparanã): a solicitante informou 1 pessoa possivelmente presa ou soterrada entre duas barreiras; desfecho não consta nos registros (Flash FE-SEDEC, 09h de 17/12)"],
+ ["Miguel Pereira","SUL II","CA","Corte de árvore — via pública",T(16,17,31),true,"C20260333467"],
+ ["Barra do Piraí","SUL I","CA","Corte de árvore — sobre edificação",T(16,17,32),true,"C20260333472"],
+ ["Paracambi","SUL II","CA","Corte de árvore — via pública",T(16,18,12),true,"C20260333500"],
+ ["Valença","SUL I","CA","Corte de árvore — sobre veículo (sem vítimas)",T(16,19,42),true,"C20260333566"],
+ ["Miguel Pereira","SUL II","CA","Corte de árvore — via pública",T(16,19,43),true,"C20260333568"],
+ ["Barra do Piraí","SUL I","CA","Corte de árvore — via pública",T(16,20,11),true,"C20260333581"],
+ ["Duque de Caxias","BAIXADA FLUMINENSE","AL","Inundação fluvial (cheia de rio)",T(16,20,28),true,"C20260333600 · inundação fluvial; no município, o Rio Capivari (Ponte de Ferro) chegou a 3,90 m, acima da cota de transbordo de 3,80 m (Flash FE-SEDEC, 09h de 17/12)"],
+ ["Rio de Janeiro","CAPITAL","CA","Corte de árvore — via pública",T(16,20,41),true,"C20260333609"],
+ ["Nova Friburgo","SERRANA II","CA","Corte de árvore — via pública",T(16,21,15),true,"C20260333627"],
+ ["Santo Antônio de Pádua","NOROESTE","CA","Corte de árvore — via pública",T(16,21,25),true,"C20260333629"],
+ ["Nova Friburgo","SERRANA II","CA","Corte de árvore — via pública",T(16,22,32),true,"C20260333677"],
+ ["Valença","SUL I","CA","Corte de árvore — via pública",T(16,23,16),true,"C20260333689"],
+ ["Paraíba do Sul","SUL I","CA","Corte de árvore — via pública",T(17,1,23),true,"C20260333718"],
+ ["Barra do Piraí","SUL I","DD","Desabamento de edificação",T(17,3,40),true,"C20260333732 · Beco Alberto Labeca, 42 — Nossa Senhora de Santana: 2 vítimas soterradas — 1 óbito (mulher adulta, retirada dos escombros às 04h45) e 1 ferido (homem adulto, encaminhado à Santa Casa, classificação verde); chegada da guarnição às 03h46; CBMERJ (DBM 1/22), SAMU e Defesa Civil Municipal"],
+ ["Rio de Janeiro","CAPITAL","AL","Alagamento",T(17,7,21),true,"C20260333779 · Estrada André Rocha, 2.046 — Taquara/Jacarepaguá: água do rio acima de 1,5 m em alguns pontos, com casas possivelmente atingidas; guarnição do 12º GBM chegou às 08h53 e regressou às 09h20; apoio da Defesa Civil solicitado"],
+ ["Rio de Janeiro","CAPITAL","CA","Corte de árvore — via pública",T(17,7,22),true,"C20260333781"],
+ ["Nova Iguaçu","BAIXADA FLUMINENSE","CA","Corte de árvore — via pública",T(17,7,26),true,"C20260333786"],
+ ["Rio de Janeiro","CAPITAL","CA","Corte de árvore — via pública",T(17,7,28),true,"C20260333788"],
+ ["Cantagalo","SERRANA II","CA","Corte de árvore — via pública",T(17,8,21),true,"C20260333820"],
+ ["Rio de Janeiro","CAPITAL","DD","Ameaça de desabamento de edificação",T(17,8,36),true,"C20260333832 · Rua do Maria, 15 — Vila Isabel: sobrado antigo desocupado com parte do interior desabada e risco de queda da fachada; sem vítimas; Defesa Civil acionada"],
+ ["Rio de Janeiro","CAPITAL","CA","Corte de árvore — via pública",T(17,8,45),true,"C20260333840"],
+ ["Miguel Pereira","SUL II","CA","Corte de árvore — sobre edificação",T(17,8,56),true,"C20260333848"],
+ ["Paracambi","SUL II","CA","Corte de árvore — outros",T(17,9,17),true,"C20260333858"],
+ ["Saquarema","BAIXADA LITORÂNEA","CA","Corte de árvore — via pública",T(17,9,48),true,"C20260333889"],
+ ["Petrópolis","SERRANA I","CA","Corte de árvore — vistoria/orientação",T(17,10,5),true,"C20260333901"],
+ ["Vassouras","SUL I","CA","Corte de árvore — via pública",T(17,10,15),true,"C20260333909"],
+ ["Miguel Pereira","SUL II","CA","Corte de árvore — via pública",T(17,10,32),true,"C20260333923"],
+ ["Cambuci","NOROESTE","CA","Corte de árvore — risco iminente de queda",T(17,10,33),true,"C20260333924"],
+ ["Barra do Piraí","SUL I","DD","Deslizamento de terra",T(17,10,45),true,"C20260333932 · Boa Sorte — R. Manoel José Zeferino, 290: as 7 pessoas saíram da casa; cão parcialmente soterrado; imóvel interditado pela Defesa Civil Municipal por risco iminente de queda, com escoramento necessário para o resgate"],
+ ["Arraial do Cabo","BAIXADA LITORÂNEA","DD","Deslizamento de terra",T(17,11,31),true,"C20260333968 · Praia dos Anjos — R. Tomé de Souza: muro de contenção desmoronou e atingiu parcialmente uma casa; sem vítimas"],
+ ["Rio de Janeiro","CAPITAL","CA","Corte de árvore — via pública",T(17,11,49),true,"C20260333983"],
+ ["Niterói","METROPOLITANA","DD","Desabamento de edificação",T(17,11,56),true,"C20260333990 · Fonseca — Tv. Eduardo Machado, 894: desabamento de residência; a vítima já estava fora de perigo, foi atendida e liberada no local"],
+ ["São Gonçalo","METROPOLITANA","CA","Corte de árvore — risco iminente de queda",T(17,12,4),true,"C20260333997"],
+ ["Engenheiro Paulo de Frontin","SUL II","CA","Corte de árvore — vistoria/orientação",T(17,12,29),true,"C20260334019"],
+ ["Paraty","COSTA VERDE","CA","Corte de árvore — sobre edificação",T(17,13,16),true,"C20260334062"],
+ ["São Fidélis","NOROESTE","CA","Corte de árvore — via pública",T(17,13,23),true,"C20260334071"],
+ ["Rio de Janeiro","CAPITAL","DD","Ameaça de deslizamento de terra",T(17,13,55),true,"C20260334095"],
+ ["São Fidélis","NOROESTE","CA","Corte de árvore — via pública",T(17,14,1),true,"C20260334099"],
+ ["Maricá","METROPOLITANA","CA","Corte de árvore — via pública",T(17,14,15),true,"C20260334110"],
+ ["Miracema","NOROESTE","CA","Corte de árvore — via pública",T(17,14,23),true,"C20260334115"],
+ ["Rio de Janeiro","CAPITAL","CA","Corte de árvore — vistoria/orientação",T(17,15,17),true,"C20260334160"],
+ ["Nova Friburgo","SERRANA II","CA","Corte de árvore — via pública",T(17,17,31),true,"C20260334242"],
+ ["Macuco","SERRANA II","CA","Corte de árvore — outros",T(17,18,9),true,"C20260334268"],
+ ["Rio de Janeiro","CAPITAL","CA","Corte de árvore — sobre edificação",T(17,20,23),true,"C20260334354"],
+ ["Teresópolis","SERRANA I","CA","Corte de árvore — sobre edificação",T(17,20,31),true,"C20260334362"],
+ ["Bom Jesus do Itabapoana","NOROESTE","CA","Corte de árvore — via pública",T(17,20,39),true,"C20260334364"],
+ ["Rio de Janeiro","CAPITAL","ND","Subtipo não ligado ao horário no RDMO-H",T(16,14,10),null,"aberta no RDMO-H 098; não consta como atendida no Painel Integrado"],
+ ["Rio de Janeiro","CAPITAL","ND","Subtipo não ligado ao horário no RDMO-H",T(16,17,54),null,"aberta no RDMO-H 098; não consta como atendida no Painel Integrado"],
+ ["Barra Mansa","SUL I","CA","Corte de árvore — sobre edificação",T(16,16,13),null,"aberta no RDMO-H 098; não consta como atendida no Painel Integrado"],
+ ["Japeri","SUL II","CA","Corte de árvore — risco iminente de queda",T(16,13,7),null,"aberta no RDMO-H 098; não consta como atendida no Painel Integrado"],
+ ["Rio de Janeiro","CAPITAL","ND","Subtipo não ligado ao horário no RDMO-H",T(17,7,35),null,"aberta no RDMO-H 099"],
+ ["Rio de Janeiro","CAPITAL","ND","Subtipo não ligado ao horário no RDMO-H",T(17,10,48),null,"aberta no RDMO-H 099"],
+ ["Rio de Janeiro","CAPITAL","ND","Subtipo não ligado ao horário no RDMO-H",T(17,16,28),null,"aberta no RDMO-H 099"],
+ ["Rio de Janeiro","CAPITAL","ND","Subtipo não ligado ao horário no RDMO-H",T(17,16,52),null,"aberta no RDMO-H 099"],
+ ["Nova Iguaçu","BAIXADA FLUMINENSE","ND","Subtipo não ligado ao horário no RDMO-H",T(17,13,13),null,"aberta no RDMO-H 099"],
+ ["Nova Iguaçu","BAIXADA FLUMINENSE","ND","Subtipo não ligado ao horário no RDMO-H",T(17,17,49),null,"aberta no RDMO-H 099"],
+ ["Nova Iguaçu","BAIXADA FLUMINENSE","ND","Subtipo não ligado ao horário no RDMO-H",T(17,18,29),null,"aberta no RDMO-H 099"],
+ ["São Gonçalo","METROPOLITANA","ND","Subtipo não ligado ao horário no RDMO-H",T(17,16,43),null,"aberta no RDMO-H 099"],
+ ["Miguel Pereira","SUL II","ND","Subtipo não ligado ao horário no RDMO-H",T(17,17,32),null,"aberta no RDMO-H 099"],
+ ["Piraí","SUL II","CA","Corte de árvore — via pública",T(17,17,53),null,"aberta no RDMO-H 099"]
+];
+const SIS_TIPO={CA:["Corte de árvore","#2e7d32"],DD:["Deslizamento/Desabamento","#8d6e63"],AL:["Alagamento/Inundação","#0097a7"],SAL:["Salvamento","#1565c0"],ND:["Tipo não detalhado","#667085"]};
 const SIS_FORA=new Set();
 const SIS=SIS_ALL.filter(o=>!SIS_FORA.has(o[0]));
 const SIS_EXC=[];
 const SIS_META={total:SIS.length,fechadas:SIS.filter(o=>o[5]!=null).length,abertas:SIS.filter(o=>o[5]==null).length,mun:new Set(SIS.map(o=>o[0])).size,
-  nota:"RDMO-H 098 (16/12, 00h–19h): 48 ocorrências em 28 municípios de 9 REDECs — 43 cortes de árvore e 5 deslizamentos/desabamentos; 32 fechadas e 16 abertas. 38 (79%) a partir das 13h15, já na vigência do IDAP, e 19 (40%) nas REDECs em severidade ALTA. Os 3 deslizamentos de terra (Barra do Piraí, Duque de Caxias e Valença) ocorreram em municípios em risco de deslizamento ALTO. Onde o RDMO-H agrupa mais de uma ocorrência, o painel repete a faixa de horários informada."};
+  nota:"Base: Painel Integrado FE-SEDEC (dados de 21/12, 11h21) — 88 ocorrências atendidas de 16 e 17/12, com horário de registro e número da ocorrência (sem horário de fechamento) — mais as que o RDMO-H 098 (16/12) e o 099 (17/12) listam como abertas e que não aparecem como atendidas. RDMO-H 098: 48 ocorrências entre 00h e 19h de 16/12 (43 cortes de árvore e 5 deslizamentos/desabamentos). RDMO-H 099: 41 entre 00h e 19h de 17/12 (32 cortes de árvore, 7 deslizamentos/desabamentos e 2 inundações/alagamentos), com 3 vítimas — 2 em Barra do Piraí (03h40) e 1 em Niterói (11h56). Divergência: a ocorrência das 00h23 de 16/12 em Barra do Piraí é deslizamento de terra no Painel Integrado e corte de árvore no RDMO-H 098. Horários do Painel Integrado podem diferir alguns minutos dos despachos do RDMO-H."};
 
 /* ---- Danos humanos e materiais por município ---- */
+const RET="retrato diário preliminar de 17/12 (Painel Integrado FE-SEDEC)";
 const MUN={
- "Barra do Piraí":{redec:"SUL I",desal:null,desab:null,vit:1,fer:1,t:T(17,2),tap:"madrugada de 17/12",
-   fonte:"Painel de Chuvas — Matriz ICR (evento de 16/12, com link do g1) · Cell Broadcast CEMADEN-RJ · RDMO-H 098 · Painel Integrado CEMADEN-RJ/SEDEC",
-   itens:[`<b>Óbito:</b> na madrugada de quinta-feira (17/12), um deslizamento de terra atingiu uma residência e provocou o desabamento parcial do imóvel; uma mulher morreu e um homem ficou ferido (${lk(G1_BP,"g1")}, registrado na Matriz ICR)`,
-     "16/12: Cell Broadcast de alagamentos às 15h30 e um de deslizamento (RDMO-H 098, horário não informado) — o único de deslizamento do ciclo; toque de aviso de chuva em 15 sirenes",
-     "21,6 mm em 15 min (chuva FORTE) no Painel Integrado CEMADEN-RJ/SEDEC",
-     "Risco hidrológico e de deslizamento ALTO (CEMADEN-RJ); REDEC Sul I em severidade ALTA",
-     "SisGeO: 3 cortes de árvore sobre edificações fechados (00h23 → 13h04) e 1 deslizamento de terra aberto às 17h32",
-     "Matriz ICR: grau 2 (alto) — deslizamento de médio ou grande porte, imóvel com danos significativos, alagamento pontual, via local afetada, falta de energia pontual"],
-   pend:"Horário e local exatos do deslizamento que causou o óbito; estado do ferido; desalojados e desabrigados; se o deslizamento aberto no SisGeO às 17h32 é o mesmo ponto; atuação da Defesa Civil Municipal, do CBMERJ e da REDEC."},
+ "Barra do Piraí":{redec:"SUL I",desab:7,vit:1,fer:1,t:T(17,3,40),
+   fonte:"CEstAD/CBMERJ (C20260333732 e C20260333932) · Atualização Operacional FE-SEDEC (17/12, 05h10) · Flash de Danos Humanos FE-SEDEC (17/12, 09h) · Cell Broadcast CEMADEN-RJ · RDMO-H 098 e 099 · Painel Integrado FE-SEDEC · Matriz ICR (g1)",
+   itens:[`<b>Óbito — 17/12, 03h40:</b> desabamento de edificação no Beco Alberto Labeca, 42 (Nossa Senhora de Santana, ao lado do SAAE), com chuva no local. Guarnição no local às 03h46. Duas vítimas soterradas: uma mulher adulta, retirada dos escombros às 04h45, com óbito atestado pela médica do SAMU; e um homem adulto, consciente, resgatado e levado à Santa Casa de Barra do Piraí (classificação verde). Atuaram CBMERJ (DBM 1/22), SAMU, Defesa Civil Municipal e PMERJ (${lk(G1_BP,"g1")})`,
+     "17/12, 10h45: deslizamento de terra atingiu uma residência no Boa Sorte (R. Manoel José Zeferino, 290); as 7 pessoas saíram, um cão ficou parcialmente soterrado; a Defesa Civil Municipal interditou o imóvel por risco iminente de queda e foi preciso escorar a casa para o resgate do animal, com apoio das secretarias de Obras e de Proteção Animal",
+     "16/12: toque de aviso de chuva em 15 sirenes; Cell Broadcast de alagamentos às 15h30 e de deslizamento às 15h48 (acumulados de 24 h, 96 h e 30 dias); 21,6 mm em 15 min",
+     "Risco hidrológico e de deslizamento ALTO em 16/12 (RDMO-H 098), prioridade da vigilância noturna",
+     "SisGeO 16 e 17/12: deslizamento (00h23), cortes de árvore sobre edificações (08h26, 11h56, 17h32) e em via pública (20h11), o desabamento com vítimas (03h40 de 17/12) e o deslizamento no Boa Sorte (10h45)",
+     `7 desabrigados no ${RET}`,
+     "Matriz ICR: grau 2 (alto)"],
+   pend:"Desalojados; situação dos moradores do imóvel interditado no Boa Sorte; confirmação dos 7 desabrigados. Cell Broadcast de chuvas intensas em 18/12 (16h36) é de nova chuva e ficou fora deste painel."},
+ "Paty do Alferes":{redec:"SUL I",desab:42,desal:3,afet:4526,t:T(16,17,31),
+   se:"Decreto nº 10.255, de 18/12/2026 — SE Nível II (180 dias)",
+   fonte:"Flash Operacional FE-SEDEC (16/12, 17h31) · REDEC 5 (17/12) · DGDEC/CApLog (17/12) · Painel Integrado FE-SEDEC (decreto e retrato de danos) · Matriz ICR",
+   itens:["16/12: mais de 60 mm em pouco tempo, com vários pontos de alagamento — Bela Vista com ruas totalmente inundadas, Palmares com ruas tomadas por enxurradas, Monte Alegre com o campo de futebol alagado; no Recanto (entre Paty e Avelar), rio cheio e moradores da beira do rio avisados para sair de casa; Rio do Saco também cheio. Defesa Civil Municipal nas ruas (Flash 17h31)",
+     "17/12, 07h43: o município comunicou a intenção de decretar SE",
+     "REDEC 5 em Paty do Alferes (15h15 às 16h15): orientação sobre avaliação de danos, decretação de SE Nível II e registro das áreas afetadas",
+     "Ajuda humanitária: pedido de apoio emergencial; saída às 15h20 de 17/12 de 50 colchões e 50 kits dormitório (Termo nº 263/2026 – SEDEC), do CApLog/SEDEC (Tanque, Jacarepaguá) para o Ceasa de Paty do Alferes (Arcozelo); 180 cestas básicas e 180 kits de limpeza em tratativa com a SEDSODH, aguardando ofício assinado",
+     `${RET}: 42 desabrigados, 3 desalojados e 4.526 outros afetados`,
+     "Matriz ICR: grau 3 (muito alto), 1º do evento — Gabinete de Crise, demanda de máquinas do GRAC e rodovia estadual/federal interditada"],
+   pend:"Confirmação dos números de danos humanos (preliminares); abrigos ou acolhimento dos 42 desabrigados; entrega das cestas e kits de limpeza; maquinário do GRAC; rodovia interditada."},
+ "Paracambi":{redec:"SUL II",desab:2,t:T(16,18,32),
+   se:"Decreto nº 6.559, de 17/12/2026 — SE Nível II, por chuvas intensas de 16/12 (COBRADE 1.3.2.1.4)",
+   fonte:"Flashes FE-SEDEC (16/12, 19h51 e 21h08) · REDEC 6 – Sul II (17/12, 17h23 e 22h20) · Prefeitura de Paracambi · Cell Broadcast CEMADEN-RJ · Matriz ICR",
+   itens:["16/12, tarde: 79 mm em 4 h no BNH de Cima (63,9 mm na Raia, 59 mm no Centro, 55,6 mm em São Lourenço, 44,7 mm na Cascata); alagamentos em Cascata, Campineira, Jardim Nova Era, Raia e Centro; enxurrada na Cascata, com entrega de kits de ajuda humanitária às famílias",
+     "Deslizamento de pequenas proporções na RJ-127 (BNH de Baixo), com interdição da rodovia e desobstrução por Defesa Civil, Obras, Guarda Municipal e Corpo de Bombeiros",
+     "Rio dos Macacos em 3,20 m às 17h45 e estação de Lages em 3,39 m às 17h51, depois em redução",
+     "Decreto: 2 desabrigados, 1 moradia desabada, 5 residências atingidas por enxurrada e erosão nas margens do Rio dos Macacos, com risco para moradias e vias (Parecer Técnico nº 01/2026)",
+     "17/12: Cell Broadcast de deslizamento às 16h00; risco hidrológico e de deslizamento ALTO",
+     "Matriz ICR: grau 1, 3º do evento — Gabinete de Crise implantado"],
+   pend:"FIDE e vigência do decreto; situação da RJ-127."},
  "Miguel Pereira":{redec:"SUL II",t:T(16,14,27),
-   fonte:"Flash Operacional FE-SEDEC (16/12, 14h50) · Cell Broadcast CEMADEN-RJ (15h00) · Painel Integrado CEMADEN-RJ/SEDEC · RDMO-H 098",
-   itens:["Chuva forte na tarde de quarta-feira (16/12) provoca pontos de alagamento na região central, com grande acúmulo de água nas vias e transtornos para motoristas e pedestres — Centro, RJ-125 e RJ-121 (Flash FE-SEDEC, 14h50: alagamentos e deslizamentos; COBRADE 1.3.2.1.4)",
-     "Vídeos: Interior no Papo (14h27) e registro de moradora (14h33), no Instagram",
-     "15h00: Cell Broadcast de alagamento/inundação",
-     "Chuva: 40,4 mm/1 h (FORTE) e depois 57,0 mm/1 h (MUITO FORTE), a maior leitura horária recebida no evento",
-     "Risco hidrológico e de deslizamento ALTO (CEMADEN-RJ); o RDMO-H 098 prioriza o município na vigilância noturna",
-     "SisGeO: 4 ocorrências — 3 fechadas entre 15h30 e 16h48 (cortes de árvore) e 1 deslizamento/desabamento aberto às 17h31",
-     "População: 26.582 hab."],
-   pend:"Miguel Pereira não aparece na Matriz ICR do Painel de Chuvas para 16/12. Pontos de deslizamento, danos humanos e materiais e situação das RJ-125 e RJ-121."},
- "Paty do Alferes":{redec:"SUL I",desal:null,desab:null,t:T19,
-   se:"Decretou SE (registro na Matriz ICR) — número, data, nível e COBRADE do decreto a informar",
-   fonte:"Painel de Chuvas — Matriz ICR (evento de 16/12)",
-   itens:["Matriz ICR: grau 3 (muito alto), 1º do evento — chuva ou vento muito forte, inundação ou enxurrada, rodovia estadual/federal interditada, Cell Broadcast, Gabinete de Crise e demanda de máquinas/equipamentos do GRAC (todos com peso 3)","Desalojados registrados (número a informar); danos materiais significativos; falta de energia pontual","Rajada de 36,4 km/h na estação INMET Paty do Alferes – Avelar (A637)"],
-   pend:"Nenhuma mensagem de alerta, ocorrência SisGeO ou relato de campo de Paty do Alferes chegou neste lote. Decreto de SE, desalojados, rodovia interditada, local da inundação/enxurrada e maquinário do GRAC."},
- "Paracambi":{redec:"SUL II",t:T(16,16,48),
-   se:"Intenção de decretar SE (Matriz ICR)",
-   fonte:"Painel de Chuvas — Matriz ICR (evento de 16/12) · RDMO-H 098",
-   itens:["Matriz ICR: grau 1 (moderado), 3º do evento — alagamento extenso, danos materiais significativos e Gabinete de Crise implantado, com intenção de decretar SE","Risco hidrológico ALTO (CEMADEN-RJ)","SisGeO: corte de árvore com risco iminente (aberto, 16h48) e corte de árvore em via pública (18h20 → 18h37)"],
-   pend:"Decreto de SE, áreas alagadas e danos."},
- "Barra Mansa":{redec:"SUL I",t:T(16,16,13),
-   fonte:"Painel de Chuvas — Matriz ICR · g1 · RDMO-H 098",
-   itens:[`Ruas tomadas pela água no Centro e nos bairros Barra Mansa e Cotiara (Matriz ICR; ${lk(G1_BM,"g1")})`,"Toque de aviso de chuva em 10 sirenes; risco hidrológico ALTO","SisGeO: corte de árvore sobre edificação aberto às 16h13"],
-   pend:"Horário dos alagamentos e eventuais danos."}
+   fonte:"Flashes FE-SEDEC (16/12, 14h50 e ~15h) · Cell Broadcast CEMADEN-RJ · Painel Integrado CEMADEN-RJ/SEDEC · RDMO-H 098 e 099",
+   itens:["16/12: pontos de alagamento na região central (Centro, RJ-125 e RJ-121), com muita água nas vias (14h27); às 14h33, vídeo de moradora mostra enxurrada forte",
+     "Cell Broadcast de alagamento/inundação às 15h00; 40,4 e depois 57,0 mm/1 h (chuva MUITO FORTE), a maior leitura horária do evento",
+     "Risco hidrológico e de deslizamento ALTO em 16/12; hidrológico ALTO em 17/12",
+     "SisGeO: cortes de árvore e deslizamento/desabamento (outros) em 16/12; cortes de árvore em 17/12",
+     "Sem informação de vítimas ou desalojados · população 26.582 hab."],
+   pend:"Miguel Pereira não aparece na Matriz ICR de 16/12. Danos nos pontos de alagamento e deslizamento."},
+ "Valença":{redec:"SUL I",t:T(16,17,4),
+   fonte:"Flash FE-SEDEC (16/12, 17h39) · CEstAD/CBMERJ (C20260333463) · Flash de Danos Humanos (17/12, 09h) · REDEC 5 (18/12) · Cell Broadcast CEMADEN-RJ · Matriz ICR",
+   itens:["16/12: bairro Quirino completamente alagado, com rua submersa por água barrenta em correnteza, atingindo a parte baixa de casas e garagens e deixando um carro ilhado; ruas do Centro alagadas; a Defesa Civil Municipal tinha emitido alerta às 14h00",
+     "Cell Broadcast às 15h14 (chuvas intensas) e 16h50 (alagamentos); 50,2 mm/1 h (MUITO FORTE)",
+     "17h25: deslizamento na RJ-143 (Valença–Juparanã) — a solicitante relatou 1 pessoa possivelmente presa ou soterrada entre duas barreiras; o desfecho não consta nos registros recebidos",
+     "18/12: REDEC 5 em Valença (14h07 às 15h45) — assessoria à COMPDEC no levantamento de danos humanos e materiais, registro no S2ID/FIDE e alinhamento para eventual SE Nível II",
+     "Matriz ICR: grau 1"],
+   pend:"Desfecho da ocorrência da RJ-143 (vítima); danos humanos; decisão sobre o decreto de SE."},
+ "Barra Mansa":{redec:"SUL I",t:T(16,16,40),
+   aviso:"<b>Município com registros em outro painel.</b> Os 42 desalojados e 29 afetados que aparecem para Barra Mansa nos quadros de monitoramento são do evento de 28/11 e não entram aqui.",avisoLink:LINK_ANT["2811"],avisoTxt:"Abrir o Painel de 28/11 ↗",
+   fonte:"Flashes FE-SEDEC (16/12, 18h04; 17/12, 05h06) · g1 e mídia local · Defesa Civil de Barra Mansa · CEMADEN-RJ · Matriz ICR",
+   itens:["16/12, fim da tarde: quase 50 mm em 30 min e cerca de 70 mm em poucas horas; alagamentos e enxurradas no Centro, Cotiara, Saudade, Jardim Boa Vista, Estamparia, Monte Cristo, Barbará, Ano Bom e Santa Rosa; veículos arrastados e asfalto destruído",
+     "Desabamento parcial da cobertura do estacionamento do supermercado Bramil, sem vítimas; no bairro KM4, a água invadiu casas abaixo do nível da rua",
+     "Toque de aviso em 10 sirenes à tarde e 2 sirenes mobilizadas às 22h40; alerta extremo de transbordamento do Rio Barra Mansa até 00h50 de 17/12",
+     "17/12, 02h33: os rios Paraíba do Sul (4,37 m e subindo) e Barra Mansa (2,71 m, estabilizado) transbordaram; alerta severo de inundação até 13h; pontos de apoio no Colégio Municipal Clécio Penedo (Nova Esperança) e no Colégio Municipal Humberto Quinto Chiesse (Boa Sorte)",
+     "Matriz ICR: grau 1"],
+   pend:"Desalojados e desabrigados deste evento; uso dos pontos de apoio."},
+ "Paraíba do Sul":{redec:"SUL I",t:T(17,8),
+   se:"Decreto nº 3.474, de 17/12/2026 — SE Nível II (180 dias)",
+   fonte:"CEMADEN-RJ · RDMO-H 099 · Flash de Danos Humanos (17/12, 09h) · REDEC 5 (17 e 18/12) · Painel Integrado FE-SEDEC · ANEEL",
+   itens:["16/12: 5.408 UCs sem energia (26,58%) às 15h24; corte de árvore em via pública (13h53)","17/12: Cell Broadcast às 08h00 pela permanência da inundação do Rio Paraíba do Sul; risco hidrológico MUITO ALTO (o único do estado em 17/12)","REDEC 5 em Paraíba do Sul (17h20 às 18h40 de 17/12): orientação sobre avaliação de danos, SE Nível II e registro das áreas afetadas por chuvas intensas e inundação","18/12, 10h02: o município decretou SE Nível II"],
+   pend:"Danos humanos; áreas inundadas; FIDE."},
+ "Três Rios":{redec:"SUL I",desal:24,afet:108,t:T(17,10,30),
+   fonte:"Flash FE-SEDEC (17/12, 10h30) · Painel Integrado FE-SEDEC · Matriz ICR",
+   itens:["17/12: a Defesa Civil interditou por precaução as pontes do SESI, do Clube Independência e da Ilha do Sola, pela elevação do Rio Paraíba do Sul",`${RET}: 24 desalojados e 108 afetados`,"Matriz ICR (16/12): inundação ou enxurrada (peso 3), grau 1"],
+   pend:"Confirmação dos danos humanos e reabertura das pontes."},
+ "Vassouras":{redec:"SUL I",desal:11,t:T(16,16,31),
+   fonte:"Flash FE-SEDEC (16/12, 17h44) · Painel Integrado FE-SEDEC · Matriz ICR",
+   itens:["16/12: 38 mm em 6 h; o córrego de Santa Amália transbordou e tomou o túnel sob a BR-393; BR-393 alagada no trevo Mendes–Vassouras–Barra do Piraí; Estrada Teixeira Leite sem acesso, isolando localidades rurais e o Aterro Sanitário; quadra do bairro Melo Afonso tomada pela enxurrada",`${RET}: 11 desalojados`,"Matriz ICR: grau 1"],
+   pend:"Liberação da Estrada Teixeira Leite; confirmação dos desalojados."},
+ "Niterói":{redec:"METROPOLITANA",desal:11,desab:1,t:T(17,11,56),
+   fonte:"REDEC 3 – Metropolitana (informe de 17/12) · Defesa Civil de Niterói · CEstAD/CBMERJ (C20260333990) · Matriz ICR",
+   itens:["29 ocorrências relacionadas às chuvas de 16 e 17/12, com predominância de movimentos de massa, deslizamentos de taludes, colapso de muros, desabamentos de imóveis e quedas de árvores, em Fonseca, Caramujo, Baldeador, Centro, Jurujuba, Charitas, Barreto, Piratininga, Rio do Ouro, Engenhoca, Viradouro/Santa Rosa, Pendotiba e Largo da Batalha",
+     "Desalojados: 2 na Estrada Bento Pestana (Baldeador) e 9 no Morro do Bonsucesso (Piratininga); 1 desabrigado na Travessa Pascoal (Engenhoca); 1 vítima não fatal no Baldeador",
+     "17/12, 11h56: desabamento de residência no Fonseca (Tv. Eduardo Machado, 894); vítima já fora de perigo, atendida e liberada",
+     "Matriz ICR: grau 1"],
+   pend:"Ocorrências com motivo não informado e atualizações de campo (Defesa Civil de Niterói)."},
+ "São Gonçalo":{redec:"METROPOLITANA",t:T(16,16,20),
+   fonte:"Flash FE-SEDEC (16/12, 18h14) · REDEC 3 (informe de 17/12, com dados da Defesa Civil de São Gonçalo/PRODEC) · Matriz ICR",
+   itens:["16/12: alagamentos em Alcântara, Boa Vista, Gradim (Rua Paulerux submersa), Neves e Avenida Maricá, com água barrenta em correnteza; 50,2 mm/1 h (MUITO FORTE)",
+     "Balanço parcial de 16 e 17/12: 19 ocorrências (13 emergenciais e 6 preventivas) — 3 deslizamentos de barreira/encosta, 2 desabamentos de imóvel, 7 de muro, 3 ameaças de desabamento de muro, 2 de imóvel e 2 alagamentos, em 14 bairros",
+     "Sem desabrigados, desalojados, vítimas ou óbitos (informações parciais)",
+     "Matriz ICR: grau 1"],
+   pend:"Atualização da COMPDEC."},
+ "Duque de Caxias":{redec:"BAIXADA FLUMINENSE",t:T(16,15),
+   fonte:"CEstAD/CBMERJ (C20260333450) · Flashes FE-SEDEC · Cell Broadcast CEMADEN-RJ · Matriz ICR",
+   itens:["Toque de aviso em 13 sirenes; Cell Broadcast de alagamentos às 15h00; até 51,4 mm/1 h (MUITO FORTE)","17h16: deslizamento na Taquara (R. Dois, 28) atingiu uma casa, com 12 animais a resgatar; o morador já estava fora","Noite de 16/12: alagamentos em Santa Cruz da Serra; inundação fluvial às 20h28; Rio Capivari (Ponte de Ferro) em 3,90 m, acima da cota de transbordo de 3,80 m","Sem danos humanos (Flash de 17/12, 09h) · Matriz ICR: grau 1"],
+   pend:""},
+ "Petrópolis":{redec:"SERRANA I",t:T(16,14,29),
+   fonte:"Flashes FE-SEDEC (16/12, 16h10, 16h17, 16h28, 18h08 e 19h51) · Elovias · mídia local · Matriz ICR",
+   itens:["16/12: fortes chuvas e ventos à tarde (TV Correio da Manhã, 14h29)","BR-040, km 102 (subida da Serra): praça de pedágio fechada preventivamente pelo temporal (boletim Elovias das 14h50) e reaberta às 15h47; à noite, subida fechada de novo após queda de árvore e deslizamento de barreira","Bonfim: árvore de grande porte caiu sobre a via, derrubando postes e fiação; área isolada","9.555 UCs sem energia às 19h20 · sem danos humanos informados · Matriz ICR: grau 1, com rodovia interditada"],
+   pend:"Horário da liberação da BR-040."},
+ "Rio de Janeiro":{redec:"CAPITAL",t:T(16,9,26),
+   fonte:"Flashes FE-SEDEC (17/12) · CEstAD/CBMERJ · Alerta Rio (via Rio Notícias) · Matriz ICR",
+   itens:["17/12, manhã: alagamentos em Jacarepaguá — Estrada André Rocha (rua residencial totalmente inundada; no nº 2.046, água do rio acima de 1,5 m e casas possivelmente atingidas) e bolsão d’água na Rua Vila Aurora (Curicica); 43 mm em Grajaú-Jacarepaguá entre 14h20 de 16/12 e 05h15 de 17/12","Vila Isabel (Rua do Maria, 15): sobrado desocupado com parte do interior desabada (08h36), sem vítimas","Rocinha (Estrada da Gávea, 147): risco de desabamento de muro; Centro (R. da Quitanda com R. São José): árvore caiu sobre restaurante, com 1 vítima informada","Matriz ICR: grau 1"],
+   pend:"O retrato diário de 17/12 do Painel Integrado registra 1 óbito no Rio de Janeiro, sem descrição; o Flash de Danos Humanos das 09h informa só o óbito de Barra do Piraí — a confirmar se é deste evento."},
+ "Arraial do Cabo":{redec:"BAIXADA LITORÂNEA",desal:1,t:T(17,11,31),
+   fonte:"REDEC 9 – Baixada Litorânea (17/12, 19h09) · Flashes FE-SEDEC (17/12) · CEstAD/CBMERJ",
+   itens:["17/12: chuvas intensas e alagamento, quedas de árvores e colapso do muro de contenção de uma casa na Praia dos Anjos (R. Tomé de Souza, 11h31), sem vítimas","1 desalojado pelo colapso do muro (REDEC 9); o retrato diário do Painel Integrado registra 3","Sem abrigos; sem intenção de SE nem de pedir ajuda humanitária"],
+   pend:"Número de afetados (em levantamento)."},
+ "Guapimirim":{redec:"BAIXADA FLUMINENSE",t:T(16,14,15),fonte:"Defesa Civil de Guapimirim · CEMADEN-RJ · Flash FE-SEDEC (~15h)",
+   itens:["Rio Soberbo: alerta municipal de enxurrada às 14h15, com retirada de banhistas, válido até 20h55; Cell Broadcast estadual de cabeça d’água às 14h17 e de permanência de chuvas às 14h35","Sem dano informado"],pend:""},
+ "Cantagalo":{redec:"SERRANA II",t:T(16,14,21),
+   aviso:"<b>Impactos sobrepostos.</b> Cantagalo tem SE pelas chuvas de 03/12 (Decreto nº 4.574/2026); os 65 desalojados e 11.000 afetados do monitoramento são daquele evento e não entram aqui.",avisoLink:LINK_ANT["0312"],avisoTxt:"Abrir o Painel de 03/12 ↗",
+   fonte:"Flash FE-SEDEC (~15h de 16/12) · Cell Broadcast CEMADEN-RJ · SisGeO",
+   itens:["16/12, 14h21: vento forte lançou telhas que danificaram o telhado de uma residência (relato de moradora)","Cell Broadcast às 13h49; cortes de árvore em via pública (14h21, 15h35 e 08h21 de 17/12); 17,60% das UCs sem energia, restabelecidas até 04h20 de 17/12"],pend:""},
+ "Carmo":{redec:"SERRANA I",t:T(16,14,5),
+   aviso:"<b>Impactos sobrepostos.</b> Carmo foi atingido também pelos eventos de 28/11 e 03/12; os 42 desalojados, 8 desabrigados e 50 afetados do monitoramento são de eventos anteriores e não entram aqui.",avisoLink:LINK_ANT["0312"],avisoTxt:"Abrir o Painel de 03/12 ↗",
+   fonte:"Flashes FE-SEDEC (16/12) · ANEEL · Cell Broadcast CEMADEN-RJ · SisGeO",
+   itens:["16/12: comércio do Centro fechou preventivamente às 14h05; Cell Broadcast às 13h34","8.554 UCs sem energia (94,07%) às 15h24 — a situação mais crítica do estado naquele momento","19h14: árvore caiu sobre a rede de alta tensão na RJ-144 (Fazenda Catarina) e interditou a pista; Light, Corpo de Bombeiros, Defesa Civil e guardas no local, sem vítimas","17/12: risco hidrológico ALTO"],pend:""},
+ "Itaperuna":{redec:"NOROESTE",t:T(17,11,40),fonte:"Flash FE-SEDEC (17/12, 15h07) · Cell Broadcast CEMADEN-RJ · SisGeO",
+   itens:["17/12, por volta das 11h40: cratera de grandes proporções na Avenida Zulamith Bittencourt, no cruzamento em frente à Rádio 103 FM","16/12: Cell Broadcast às 14h20; 2 cortes de árvore em via pública"],pend:"Interdição e reparo da avenida."},
+ "Mendes":{redec:"SUL II",t:T(16,15,40),fonte:"Cell Broadcast CEMADEN-RJ · RDMO-H 099",
+   itens:["Cell Broadcast de alagamentos às 15h40 de 16/12 e de inundação às 14h15 de 17/12 (risco de transbordo do Rio Sacra Família)","Risco hidrológico ALTO em 16 e 17/12"],pend:"Impactos no município."},
+ "Engenheiro Paulo de Frontin":{redec:"SUL II",t:T(16,15,50),fonte:"Cell Broadcast CEMADEN-RJ · ANEEL (via FE-SEDEC) · SisGeO",
+   itens:["Cell Broadcast de alagamentos às 15h50 de 16/12; 27,9 mm/1 h","87,68% das UCs sem energia às 19h20 de 16/12 (5.977), restabelecidas até 04h20 de 17/12 (1,47%)"],pend:""},
+ "Santa Maria Madalena":{redec:"SERRANA II",t:T(16,17,2),fonte:"ANEEL (via FE-SEDEC) · SisGeO",
+   itens:["74,39% das UCs sem energia às 19h20 de 16/12 (4.284) e ainda 69,96% às 04h20 de 17/12","Corte de árvore em via pública às 17h02 de 16/12"],pend:"Restabelecimento da energia."},
+ "Trajano de Moraes":{redec:"SERRANA II",t:T(16,14,56),
+   aviso:"<b>Impactos sobrepostos.</b> Trajano de Moraes também foi atingido pelas chuvas de 12/12 (pontes destruídas em Maria Mendonça).",avisoLink:LINK_ANT["1212"],avisoTxt:"Abrir o Painel de 12/12 ↗",
+   fonte:"REDEC 8 – Serrana II (17/12) · ANEEL · SisGeO",
+   itens:["16/12: cortes de árvore em via pública (14h56 e 17h21); 24,48% das UCs sem energia às 19h20 e 23,45% às 04h20 de 17/12","17/12: reunião da REDEC 8 no gabinete do prefeito (13h05) sobre os aspectos técnicos da SE (Níveis I e II), demandas locais e danos das chuvas, acesso a recursos e S2ID; o município decidiu, inicialmente, não decretar SE e vai pedir apoio do Estado para as estradas vicinais"],
+   pend:"A REDEC 8 não especifica se os danos tratados em 17/12 são das chuvas de 12/12 ou de 16/12."}
 };
-/* ---- Municípios acompanhados por eventos anteriores — não somados neste painel ---- */
-const ACOMP=[];
-/* ---- Fotos de campo por município ---- [chave em IMG, legenda] — a receber */
+/* ---- Danos do retrato diário de 17/12 (Painel Integrado) ainda sem vínculo confirmado com este evento — não somados ---- */
+const DANOS_CONF=[["Araruama","101 desalojados e 719 afetados"],["Comendador Levy Gasparian","4 desalojados e 1.286 afetados"],["Teresópolis","5 desalojados"],["Quatis","8 desalojados e 8 afetados"],["São José do Vale do Rio Preto","10 desalojados"],["Carapebus","2 desalojados e 125 afetados"],["Rio de Janeiro","1 óbito, sem descrição"]];
+const ACOMP=[["Cantagalo","65 desalojados · 11.000 afetados · SE pelas chuvas de 03/12","0312"],["Carmo","42 desalojados · 8 desabrigados · 50 afetados","2811"],["Rio das Flores","28 desalojados · 8 desabrigados · 301 afetados","2811"],["Barra Mansa","42 desalojados · 29 afetados","2811"],["Nova Friburgo","11 desalojados","1212"]];
 const FOTOS={};
 const NT=[];
 
-/* ---- Resposta (mobilizações REDEC/SEDEC) — a receber ---- */
-const MOB=[];
+/* ---- Resposta (mobilizações REDEC/SEDEC) ---- */
+const MOB=[
+ {id:"r6",org:"REDEC 6 – Sul II (Paracambi)",vtr:"—",eq:"Ten Cel BM Diego, coordenador",ini:T(16,21,8),fim:T(17,22,20),cor:"#0e7490",
+  passos:[[T(16,21,8),"Informe da Prefeitura e da REDEC 6: alagamentos, enxurrada na Cascata com kits de ajuda humanitária, deslizamento na RJ-127 e 2 desabrigados","Paracambi"],[T(17,17,23),"A secretária municipal de Defesa Civil informa que o município vai decretar SE Nível II pelas chuvas de 16 e 17/12","Paracambi"],[T(17,22,20),"Publicado o Decreto nº 6.559/2026 (SE Nível II, edição extra do Diário Oficial), com o Parecer Técnico nº 01/2026; a REDEC segue acompanhando","Paracambi"]]},
+ {id:"r5a",org:"REDEC 5 – Sul I (17/12)",vtr:"—",eq:"TC BM Giselle Bomfim, TC BM Bruno Cardoso e Subten BM Clair",ini:T(17,9),fim:T(17,21,20),cor:"#c2410c",
+  passos:[[T(17,9),"Equipe em deslocamento para Paty do Alferes e Paraíba do Sul",null],[T(17,15,15),"Chegada a Paty do Alferes: orientação sobre avaliação de danos, decretação de SE Nível II e registro das áreas afetadas por chuvas intensas","Paty do Alferes"],[T(17,16,15),"Deslocamento para Paraíba do Sul",null],[T(17,17,20),"Chegada a Paraíba do Sul: mesma orientação, incluindo as áreas afetadas pela inundação","Paraíba do Sul"],[T(17,18,40),"Retorno ao 7º GBM",null],[T(17,21,20),"Chegada à base",null]]},
+ {id:"dg",org:"DGDEC/CApLog – Ajuda humanitária (17/12)",vtr:"V7-042",eq:"guarnição CBMERJ",ini:T(17,15,20),fim:T(17,19),aberta:true,cor:"#7c3aed",
+  passos:[[T(17,15,20),"Saída do CApLog/SEDEC (Tanque, Jacarepaguá) com 50 colchões e 50 kits dormitório (Termo nº 263/2026 – SEDEC) para o Ceasa de Paty do Alferes (Arcozelo); cestas básicas (180) e kits de limpeza (180) em tratativa com a SEDSODH","Paty do Alferes"]]},
+ {id:"r8",org:"REDEC 8 – Serrana II (17/12)",vtr:"—",eq:"equipe da REDEC 8",ini:T(17,10,30),fim:T(17,16,32),cor:"#a16207",
+  passos:[[T(17,10,30),"Deslocamento para Trajano de Moraes",null],[T(17,13,5),"Reunião no gabinete do prefeito com o secretário de Defesa Civil, o procurador e o secretário de governo: aspectos técnicos da SE (Níveis I e II), demandas e danos, acesso a recursos, S2ID; o município decide, inicialmente, não decretar SE e vai pedir apoio do Estado para as estradas vicinais","Trajano de Moraes"],[T(17,14,25),"Regresso",null],[T(17,16,32),"Na base",null]]},
+ {id:"r9",org:"REDEC 9 – Baixada Litorânea (informe)",vtr:"—",eq:"—",ini:T(17,19,9),fim:T(17,19,40),cor:"#0369a1",
+  passos:[[T(17,19,9),"Informe sobre Arraial do Cabo: chuvas intensas, alagamento, quedas de árvores e colapso de muro; 1 desalojado; sem abrigos; sem intenção de SE ou de pedir ajuda humanitária","Arraial do Cabo"]]},
+ {id:"r3",org:"REDEC 3 – Metropolitana (informes)",vtr:"—",eq:"—",ini:T(17,23,1),fim:T(17,23,40),cor:"#15803d",
+  passos:[[T(17,23,1),"Balanço de São Gonçalo (16 e 17/12): 19 ocorrências, sem danos humanos","São Gonçalo"],[T(17,23,2),"Informe de Niterói: 29 ocorrências, 11 desalojados, 1 desabrigado e 1 vítima não fatal","Niterói"]]},
+ {id:"r5b",org:"REDEC 5 – Sul I (18/12)",vtr:"—",eq:"Ten Cel BM Giselle Bomfim, Ten Cel BM Bruno Cardoso e Subten BM Clair",ini:T(18,10,45),fim:T(18,21,4),cor:"#ea580c",
+  passos:[[T(18,10,45),"Saída do 23º GBM para Valença",null],[T(18,14,7),"Chegada a Valença: assessoria à COMPDEC no levantamento de danos humanos e materiais, registro no S2ID/FIDE e alinhamento para eventual SE Nível II","Valença"],[T(18,15,45),"Saída de Valença",null],[T(18,21,4),"Chegada ao 7º GBM e encerramento da missão",null]]}
+];
 const RESP_MUN={}; MOB.forEach(m=>m.passos.forEach(p=>{if(p[2]&&(RESP_MUN[p[2]]==null||p[0]<RESP_MUN[p[2]]))RESP_MUN[p[2]]=p[0]}));
 
 /* ---- Repercussão nas redes e na mídia ---- */
+const MD=(tipo,rede,mun,t,fonte,tit,res,url,x={})=>Object.assign({tipo,rede,mun,t,fonte,tit,res,url},x);
+const NA="Conteúdo não acessível para leitura automática; resumo do Flash FE-SEDEC.";
 const MIDIA=[
- {tipo:"redes",rede:"Instagram",mun:"Miguel Pereira",t:T(16,14,27),fonte:"Instagram — Interior no Papo (via Flash FE-SEDEC)",tit:"Chuva forte alaga o Centro de Miguel Pereira",res:"Vídeo citado no Flash FE-SEDEC das 14h50; conteúdo não acessível para leitura automática.",url:"https://www.instagram.com/reel/DhBI0RAt6UW/"},
- {tipo:"redes",rede:"Instagram",mun:"Miguel Pereira",t:T(16,14,33),fonte:"Instagram — registro de moradora (via Flash FE-SEDEC)",tit:"Moradora registra alagamento em Miguel Pereira",res:"Vídeo citado no Flash FE-SEDEC das 14h50; conteúdo não acessível para leitura automática.",url:"https://www.instagram.com/reel/DhBHeNNNMsp/"},
- {tipo:"imprensa",mun:"Barra Mansa",t:T(16,18),sh:1,fonte:"g1 Sul do Rio e Costa Verde (link da Matriz ICR)",tit:"Forte chuva causa alagamentos em Barra Mansa",res:"Ruas tomadas pela água no Centro e nos bairros Barra Mansa e Cotiara (resumo da Matriz ICR).",url:G1_BM},
- {tipo:"imprensa",mun:"Barra do Piraí",t:T(17,8),sh:1,fonte:"g1 Sul do Rio e Costa Verde (link da Matriz ICR)",tit:"Deslizamento de terra atinge casa, mata mulher e fere homem em Barra do Piraí",res:"Deslizamento na madrugada de 17/12 provocou o desabamento parcial do imóvel.",url:G1_BP}
+ MD("redes","Instagram","Carmo",T(16,14,5),"Instagram — mídia local (via Flash FE-SEDEC)","Comércio do Centro do Carmo fecha preventivamente","Fechamento preventivo durante o temporal. "+NA,IG("reel/DhBGPi1B5J9")),
+ MD("redes","Instagram","Guapimirim",T(16,14,15),"Instagram — Defesa Civil de Guapimirim (oficial)","Alerta de enxurrada no Rio Soberbo, com retirada de banhistas","Válido até 20h55. "+NA,IG("p/DhBHewox2fS")),
+ MD("redes","Instagram","Cantagalo",T(16,14,21),"Instagram — relato de moradora","Vento forte lança telhas sobre residência em Cantagalo","Telhado danificado. "+NA,IG("reel/DhBIA7oBpDx")),
+ MD("redes","Instagram","Miguel Pereira",T(16,14,27),"Instagram — Interior no Papo","Chuva forte alaga o Centro de Miguel Pereira","Muita água acumulada nas vias. "+NA,IG("reel/DhBI0RAt6UW")),
+ MD("redes","Instagram","Petrópolis",T(16,14,29),"Instagram — TV Correio da Manhã","Fortes chuvas e ventos em Petrópolis",NA,IG("reels/DhBI6NbR1EB")),
+ MD("redes","Instagram","Miguel Pereira",T(16,14,33),"Instagram — registro de moradora","Moradora registra enxurrada forte em Miguel Pereira",NA,IG("reel/DhBHeNNNMsp")),
+ MD("redes","Instagram","Magé",T(16,14,48),"Instagram — perfil comunitário","Chuva forte, raios e rajadas em Piabetá (Magé)",NA,IG("p/DhBLNgNo81E")),
+ MD("redes","Instagram","Petrópolis",T(16,14,50),"Instagram — Elovias (stories)","Pedágio do km 102 da BR-040 fechado preventivamente","Boletim da concessionária das 14h50. "+NA,"https://www.instagram.com/stories/eloviassa/4053572158252324560/"),
+ MD("redes","Instagram","Petrópolis",T(16,15,59),"Instagram — Rádio Imperial de Petrópolis","BR-040: pedágio do km 102 reaberto","Reabertura às 15h47 (boletim Elovias). "+NA,IG("p/DhBTX8Mlh1O")),
+ MD("redes","Instagram","Petrópolis",T(16,16,2),"Instagram — Alô Petrópolis","Tráfego liberado na subida da Serra (BR-040)",NA,IG("p/DhBTs_mvcjN")),
+ MD("redes","Instagram","Paty do Alferes",T(16,16,11),"Instagram — Interior no Papo","Alagamentos em Paty do Alferes",NA,IG("reels/DhBUn49z8vK")),
+ MD("redes","Instagram","Paty do Alferes",T(16,17),"Instagram — mídia local","Ruas inundadas e rio cheio em Paty do Alferes","Bela Vista, Palmares, Monte Alegre e Recanto. "+NA,IG("reel/DhBY6t7OsWw"),{sh:1}),
+ MD("redes","Instagram","São Gonçalo",T(16,16,20),"Instagram — São Gonçalo Agora","Alagamentos em bairros de São Gonçalo",NA,IG("p/DhBV2shlFFp")),
+ MD("redes","Instagram","Vassouras",T(16,16,31),"Instagram — Interior no Papo","Córrego transborda em Santa Amália (Vassouras)",NA,IG("reel/DhBXBBgpR8V")),
+ MD("imprensa",null,"Barra Mansa",T(16,16,40),"g1 Sul do Rio e Costa Verde","Forte chuva causa alagamentos em Barra Mansa","Ruas tomadas pela água no Centro e em Cotiara.",G1_BM),
+ MD("redes","Instagram","Vassouras",T(16,16,45),"Instagram — Interior no Papo","Túnel sob a BR-393 tomado pela água em Vassouras",NA,IG("reel/DhBYi8PTIWm")),
+ MD("redes","Instagram","Vassouras",T(16,16,56),"Instagram — Interior no Papo","Alagamentos em Vassouras",NA,IG("reel/DhBZuyPTPeq")),
+ MD("redes","Instagram","Barra Mansa",T(16,16,58),"Instagram — Diário do Vale","Temporal em Barra Mansa",NA,IG("reel/DhBaCutMeqL")),
+ MD("redes","Instagram","Valença",T(16,17,4),"Instagram — Interior no Papo","Bairro Quirino completamente alagado em Valença","Carro ilhado e casas atingidas na parte baixa. "+NA,IG("reel/DhBT1AOTech")),
+ MD("redes","Instagram","Vassouras",T(16,17,16),"Instagram — Interior no Papo","Enxurrada na quadra do Melo Afonso (Vassouras)",NA,IG("reel/DhBcG9CTJvk")),
+ MD("redes","Instagram","São Gonçalo",T(16,17,55),"Instagram — A Tribuna","Avenida Maricá tomada por água barrenta",NA,IG("reel/DhBgpRVsREf")),
+ MD("redes","Instagram","São Gonçalo",T(16,18,3),"Instagram — Folha do Pacheco","Alagamentos em São Gonçalo",NA,IG("reel/DhBhekoqNek")),
+ MD("redes","Instagram","Petrópolis",T(16,18),"Instagram — GIRO Serra","Árvore de grande porte cai sobre a via no Bonfim",NA,IG("reel/DhBX4lahQAt"),{sh:1}),
+ MD("redes","Instagram","Barra Mansa",T(16,18,23),"Instagram — A Voz da Cidade","Alagamentos e enxurradas em Barra Mansa",NA,IG("reel/DhBjtb6yAwc")),
+ MD("redes","Instagram","Paracambi",T(16,18,32),"Instagram — publicações entre 18h32 e 19h35","Alagamentos em Paracambi","Cascata, Campineira, Jardim Nova Era, Raia e Centro. "+NA,IG("p/DhBmLO0JIXa")),
+ MD("redes","Instagram","Barra Mansa",T(16,18,44),"Instagram — Sul Fluminense Agora","Temporal em Barra Mansa",NA,IG("reel/DhBmRXDuYYd")),
+ MD("redes","Instagram","Barra Mansa",T(16,19,7),"Instagram — Bairro KM4","Água invade casas no bairro KM4",NA,IG("reel/DhBmPXOsjP7")),
+ MD("redes","Instagram","Carmo",T(16,19,14),"Instagram","Árvore cai sobre rede de alta tensão na RJ-144 (Carmo)",NA,IG("reel/DhBplcivdwy")),
+ MD("redes","Instagram","Petrópolis",T(16,19,40),"Instagram","Subida da Serra fechada após queda de árvore e deslizamento de barreira","Também alagamentos em Santa Cruz da Serra (Duque de Caxias). "+NA,IG("reel/DhBoHwPAIN9"),{sh:1}),
+ MD("imprensa",null,"Pinheiral",T(16,21,5),"Infoeste","Alerta extremo de chuvas intensas em Pinheiral","Alerta da Defesa Civil Estadual das 21h05.","https://infoeste.com.br/rj/pinheiral/utilidade-publica/alerta-extremo-de-chuvas-intensas-em-pinheiral-rj-veja"),
+ MD("redes","Instagram","Barra Mansa",T(16,22,8),"Instagram — Daniel Abreu, secretário de Ordem Pública","Secretário de Ordem Pública sobre a chuva em Barra Mansa",NA,IG("reel/DhB9PmXNz9B")),
+ MD("redes","Instagram","Barra Mansa",T(17,2,40),"Instagram — Girovisto (boletim da Defesa Civil das 02h33)","Rios Paraíba do Sul e Barra Mansa transbordam","Paraíba do Sul em 4,37 m e subindo. "+NA,IG("p/DhCfyLTMNxd"),{sh:1}),
+ MD("redes","Instagram","Barra Mansa",T(17,4,33),"Instagram — FatosBM","Madrugada de cheia em Barra Mansa",NA,IG("p/DhCprE8gieT")),
+ MD("imprensa",null,"Barra do Piraí",T(17,8),"g1 Sul do Rio e Costa Verde","Deslizamento de terra atinge casa, mata mulher e fere homem em Barra do Piraí","Desabamento parcial do imóvel na madrugada de 17/12.",G1_BP,{sh:1}),
+ MD("imprensa",null,"Rio de Janeiro",T(17,9,45),"Rio Notícias (dados COR-Rio/Alerta Rio)","Chuva da madrugada deixa bolsões na Barra, no Recreio e na Zona Sul","Acumulados de 43 mm em Grajaú-Jacarepaguá.","https://rionoticias.com.br/chuva-da-madrugada-deixa-bolsoes-na-barra-recreio-e-zona-sul-maxima-nao-passa-de-26c-nesta-quinta/"),
+ MD("redes","Instagram","Rio de Janeiro",T(17,9,59),"Instagram — Conexão JPA","Alagamento na Estrada André Rocha (Jacarepaguá)",NA,IG("reel/DhDO4gTCBOn")),
+ MD("redes","Instagram","Três Rios",T(17,10,30),"Instagram (via Flash FE-SEDEC)","Três pontes interditadas pela cheia do Paraíba do Sul em Três Rios",NA,IG("reels/DhDLZvzx8Ht")),
+ MD("redes","Instagram","Arraial do Cabo",T(17,10,40),"Instagram (via Flash FE-SEDEC)","Arraial do Cabo enfrenta os impactos das fortes chuvas",NA,IG("reels/DhDO4FJBfto")),
+ MD("redes","Instagram","Itaperuna",T(17,11,40),"Instagram (via Flash FE-SEDEC)","Cratera se abre na Avenida Zulamith Bittencourt (Itaperuna)",NA,IG("reel/DhDiMr0AMWh")),
+ MD("redes","Instagram","Arraial do Cabo",T(17,19,9),"Instagram (via REDEC 9)","Colapso de muro e alagamentos em Arraial do Cabo",NA,"https://www.instagram.com/reel/DhEL0O2PN9c/",{sh:1})
 ];
 
-/* ---- Linha do tempo (acontecimentos) ----
-   cat: al = alerta e alarme · me = chuva e rios · oc = ocorrência · im = danos/impactos · rp = resposta · md = mídia/redes · rl = registros
-   lvl (situação do município no momento): 1 alerta/risco · 2 ocorrência · 3 danos humanos ou isolamento */
+/* ---- Linha do tempo (acontecimentos) ---- */
 const EV=[
- {t:T(16,0,23),cat:"oc",mun:"Barra do Piraí",lvl:2,tit:"Barra do Piraí: cortes de árvore sobre edificações",txt:"Três ocorrências fechadas entre 00h23 e 13h04 — as primeiras do dia no SisGeO, antes do IDAP.",src:"SisGeO/CBMERJ (RDMO-H 098)"},
- {t:T(16,5,37),cat:"oc",mun:"Nova Iguaçu",lvl:2,tit:"Baixada Fluminense: cortes de árvore pela manhã",txt:"Nova Iguaçu (05h37 e 09h03, abertas), Magé (08h24 → 11h24) e Belford Roxo (09h34, aberta).",src:"SisGeO/CBMERJ (RDMO-H 098)"},
- {t:T(16,13,15),cat:"al",mun:null,tit:"IDAP de chuvas intensas para todo o estado",txt:"Municípios não autônomos de todo o estado, das 13h15 de 16/12 às 07h00 de 17/12: frente fria e transporte de umidade, com chuva moderada, pontualmente muito forte.",src:"CEMADEN-RJ / SEDEC-RJ"},
- {t:T(16,13,34),cat:"al",mun:"Carmo",lvl:1,tit:"Cell Broadcast — Serrana: Carmo, Sumidouro, Duas Barras, Cantagalo e Bom Jardim",txt:"Chuvas intensas (ou permanência) com raios e rajadas de vento: Carmo (13h34), Sumidouro (13h43), Duas Barras (13h45), Cantagalo (13h49) e Bom Jardim (13h55). ABRIGUE-SE.",src:"CEMADEN-RJ"},
- {t:T(16,14,5),cat:"al",mun:"Itaperuna",lvl:1,tit:"Cell Broadcast — Noroeste e Baixada Litorânea",txt:"Laje do Muriaé (14h05), Rio das Ostras (14h19), Itaperuna (14h20) e Macaé (14h33).",src:"CEMADEN-RJ"},
- {t:T(16,14,17),cat:"al",mun:"Guapimirim",lvl:1,tit:"Guapimirim: risco de cabeça d’água no Rio Soberbo",txt:"Chuva intensa na região da nascente, identificada pelo Parque Nacional da Serra dos Órgãos e pelo monitoramento da Defesa Civil. Cell Broadcast: “Banhistas, preparem-se para se retirar.” Às 14h35, novo alerta de permanência de chuvas intensas.",src:"CEMADEN-RJ"},
- {t:T(16,14,21),cat:"oc",mun:"Santo Antônio de Pádua",lvl:2,tit:"Interior: cortes de árvore em vias públicas",txt:"Cantagalo (14h21), Santo Antônio de Pádua (14h26), Itaperuna (14h36), Trajano de Moraes (14h56), Miracema (15h09), São Fidélis (15h59), Cardoso Moreira (16h05) e Campos dos Goytacazes (16h43) — todos fechados no fim da tarde.",src:"SisGeO/CBMERJ (RDMO-H 098)"},
- {t:T(16,14,27),cat:"md",mun:"Miguel Pereira",tit:"Vídeos de alagamento no Centro de Miguel Pereira",txt:"Interior no Papo (14h27) e registro de moradora (14h33), no Instagram.",src:"Instagram (via Flash FE-SEDEC)",url:"https://www.instagram.com/reel/DhBI0RAt6UW/"},
- {t:T(16,14,35),cat:"al",mun:"Magé",lvl:1,tit:"Cell Broadcast — Magé e Guapimirim (permanência)",txt:"Permanência de chuvas intensas com raios e rajadas de vento.",src:"CEMADEN-RJ"},
- {t:T(16,14,45),ap:"tarde de 16/12, pela ordem das mensagens",cat:"me",mun:"Duque de Caxias",lvl:1,tit:"Chuva FORTE em Duque de Caxias e Miguel Pereira",txt:"Painel Integrado: 30,6 mm/1 h em Duque de Caxias, depois 40,4 mm/1 h em Miguel Pereira e 42,6 mm/1 h em Duque de Caxias (chuva forte também em Magé).",src:"Painel Integrado CEMADEN-RJ/SEDEC"},
- {t:T(16,14,50),cat:"im",mun:"Miguel Pereira",lvl:2,tit:"Flash FE-SEDEC: alagamentos e deslizamentos em Miguel Pereira",txt:"Pontos de alagamento na região central, com grande acúmulo de água nas vias (Centro, RJ-125 e RJ-121). A FE-SEDEC segue monitorando o município.",src:"Flash Operacional FE-SEDEC"},
- {t:T(16,15,0),cat:"al",mun:"Duque de Caxias",lvl:1,tit:"Cell Broadcast de alagamento — Miguel Pereira e Duque de Caxias",txt:"Primeiros alertas de alagamento/inundação do evento, às 15h00.",src:"CEMADEN-RJ"},
- {t:T(16,15,5),ap:"tarde de 16/12, pela ordem das mensagens",cat:"me",mun:"Miguel Pereira",lvl:1,tit:"Miguel Pereira: 57,0 mm em 1 h (chuva MUITO FORTE)",txt:"Maior leitura horária recebida no evento.",src:"Painel Integrado CEMADEN-RJ/SEDEC"},
- {t:T(16,15,5),cat:"al",mun:"São Gonçalo",lvl:1,tit:"Cell Broadcast — São Gonçalo, Silva Jardim, Valença e Araruama",txt:"Chuvas intensas ou permanência: São Gonçalo (15h05), Silva Jardim (15h10), Valença (15h14) e Araruama (15h29).",src:"CEMADEN-RJ"},
- {t:T(16,15,9),cat:"me",mun:null,tit:"Monitoramento de vento CEMADEN-RJ (dados de 15h09)",txt:"No ciclo, seis estações do INMET passam de 54 km/h; a maior rajada é de 76,7 km/h em Resende.",src:"CEMADEN-RJ · INMET (RDMO-H 098)"},
- {t:T(16,15,15),ap:"tarde de 16/12, pela ordem das mensagens",cat:"me",mun:"Barra do Piraí",lvl:1,tit:"Barra do Piraí: 21,6 mm em 15 min; Duque de Caxias chega a 43,8 mm/1 h",txt:"Chuva FORTE em Duque de Caxias, Magé e Barra do Piraí.",src:"Painel Integrado CEMADEN-RJ/SEDEC"},
- {t:T(16,15,25),cat:"al",mun:"Rio Bonito",lvl:1,tit:"Cell Broadcast de alagamento — Rio Bonito, Tanguá e Barra do Piraí",txt:"Rio Bonito (15h25), Tanguá e Barra do Piraí (15h30).",src:"CEMADEN-RJ"},
- {t:T(16,16,13),cat:"oc",mun:"Barra Mansa",lvl:2,tit:"Sul I e Metropolitana: cortes de árvore sobre edificações e veículo",txt:"Vassouras, sobre veículo (15h06 → 15h51), Barra Mansa (16h13, aberta) e Niterói (16h16 → 17h06).",src:"SisGeO/CBMERJ (RDMO-H 098)"},
- {t:T(16,17,16),cat:"oc",mun:"Duque de Caxias",lvl:2,tit:"Deslizamentos de terra em Duque de Caxias, Valença e Barra do Piraí",txt:"Duque de Caxias (17h16, aberto), Valença (17h26 → 18h41) e Barra do Piraí (17h32, aberto) — os três em risco de deslizamento ALTO. Em Miguel Pereira, deslizamento/desabamento aberto às 17h31.",src:"SisGeO/CBMERJ (RDMO-H 098)"},
- {t:T(16,17,47),ap:"atualizações entre 15/12 18h06 e 16/12 17h47",cat:"al",mun:"Barra do Piraí",lvl:1,tit:"Risco hidrológico ALTO em 19 municípios",txt:"Baixada Fluminense (4), Metropolitana (5), Sul I (4), Sul II (4) e Baixada Litorânea (2).",src:"CEMADEN-RJ (RDMO-H 098)"},
- {t:T(16,18,11),ap:"atualizações entre 14h45 e 18h11",cat:"al",mun:"Miguel Pereira",lvl:1,tit:"Risco de deslizamento ALTO em 6 municípios",txt:"Duque de Caxias, São Gonçalo, Barra do Piraí, Valença, Miguel Pereira e Rio Bonito.",src:"CEMADEN-RJ (RDMO-H 098)"},
- {t:T(16,19),ap:"até 19h; horários não informados",cat:"al",mun:"Teresópolis",lvl:1,tit:"Toques de aviso de chuva em 5 municípios",txt:"Teresópolis (24 sirenes), Barra do Piraí (15), Duque de Caxias (13), Barra Mansa (10) e Magé (9). O RDMO-H também soma 34 Cell Broadcast em 31 municípios.",src:"CEMADEN-RJ (RDMO-H 098)"},
- {t:T(16,19,20),ap:"consolidado em 16/12",cat:"rl",mun:null,tit:"RDMO-H 098/2026 — ciclo de 16/12 (00h–19h)",txt:"Severidade ALTA em 4 REDECs; risco hidrológico ALTO em 19 municípios e de deslizamento ALTO em 6; 34 Cell Broadcast em 31 municípios e toques de aviso em 5; 48 ocorrências SisGeO (43 cortes de árvore e 5 deslizamentos/desabamentos); rajada máxima de 76,7 km/h em Resende; Nilo Peçanha em atenção (~5,1%). Vigilância noturna prioritária: Barra do Piraí, Valença, Miguel Pereira e Duque de Caxias.",src:"FE-SEDEC/NI²AD"},
- {t:T(17,2),ap:"madrugada de 17/12 — horário a confirmar",cat:"im",mun:"Barra do Piraí",lvl:3,tit:"Barra do Piraí: deslizamento atinge casa — 1 óbito e 1 ferido",txt:"Deslizamento de terra atinge uma residência e provoca o desabamento parcial do imóvel; uma mulher morreu e um homem ficou ferido.",src:"g1 (registro da Matriz ICR)",url:G1_BP}
+ {t:T(16,0,23),cat:"oc",mun:"Barra do Piraí",lvl:2,tit:"Barra do Piraí: primeiras ocorrências do dia",txt:"Deslizamento de terra às 00h23 (Painel Integrado; o RDMO-H 098 registra corte de árvore) e cortes de árvore sobre edificações às 08h26 e 11h56, antes do IDAP.",src:"SisGeO/CBMERJ"},
+ {t:T(16,5,37),cat:"oc",mun:"Nova Iguaçu",lvl:2,tit:"Baixada Fluminense: cortes de árvore pela manhã",txt:"Nova Iguaçu (05h37 e 09h03), Magé (08h22) e Belford Roxo (09h34).",src:"SisGeO/CBMERJ"},
+ {t:T(16,12,59),ap:"postagem no Painel Integrado",cat:"al",mun:"Teresópolis",lvl:1,tit:"Toques de aviso de chuva",txt:"Teresópolis (24 sirenes, ≈12h59), Duque de Caxias (13, ≈13h24), Barra do Piraí (15) e Magé (9, ≈13h47) e Barra Mansa (10, ≈15h33).",src:"CEMADEN-RJ · RDMO-H 098 · Painel Integrado FE-SEDEC"},
+ {t:T(16,13,15),cat:"al",mun:null,tit:"IDAP de chuvas intensas para todo o estado",txt:"Das 13h15 de 16/12 às 07h00 de 17/12: frente fria e transporte de umidade, com chuva moderada, pontualmente muito forte.",src:"CEMADEN-RJ / SEDEC-RJ"},
+ {t:T(16,13,34),cat:"al",mun:"Carmo",lvl:1,tit:"Cell Broadcast — Serrana: Carmo, Sumidouro, Duas Barras, Cantagalo e Bom Jardim",txt:"Entre 13h34 e 13h55. ABRIGUE-SE.",src:"CEMADEN-RJ"},
+ {t:T(16,14,5),cat:"im",mun:"Carmo",lvl:2,tit:"Carmo: comércio do Centro fecha preventivamente",txt:"Às 15h24, Carmo tem 94,07% das unidades consumidoras sem energia — a situação mais crítica do estado.",src:"Flash FE-SEDEC · ANEEL",url:IG("reel/DhBGPi1B5J9")},
+ {t:T(16,14,17),cat:"al",mun:"Guapimirim",lvl:1,tit:"Guapimirim: risco de cabeça d’água no Rio Soberbo",txt:"A Defesa Civil Municipal emite alerta de enxurrada às 14h15, com retirada de banhistas (até 20h55); Cell Broadcast estadual às 14h17.",src:"Defesa Civil de Guapimirim · CEMADEN-RJ"},
+ {t:T(16,14,21),cat:"im",mun:"Cantagalo",lvl:2,tit:"Cantagalo: vento forte lança telhas sobre residência",txt:"Telhado danificado; sem informação de vítimas.",src:"Flash FE-SEDEC (~15h)",url:IG("reel/DhBIA7oBpDx")},
+ {t:T(16,14,27),cat:"im",mun:"Miguel Pereira",lvl:2,tit:"Miguel Pereira: alagamentos no Centro",txt:"Muita água nas vias do Centro, RJ-125 e RJ-121; às 14h33, vídeo mostra enxurrada forte. Flash FE-SEDEC às 14h50.",src:"Flash FE-SEDEC",url:IG("reel/DhBI0RAt6UW")},
+ {t:T(16,14,45),ap:"tarde de 16/12, pela ordem das mensagens",cat:"me",mun:"Duque de Caxias",lvl:1,tit:"Chuva FORTE em Duque de Caxias, Miguel Pereira e Magé",txt:"30,6 · 40,4 · 42,6 mm/1 h no Painel Integrado.",src:"Painel Integrado CEMADEN-RJ/SEDEC"},
+ {t:T(16,14,50),cat:"im",mun:"Petrópolis",lvl:2,tit:"BR-040: pedágio do km 102 fechado pelo temporal",txt:"Fechamento preventivo da subida da Serra (Elovias, 14h50); reabertura às 15h47.",src:"Flashes FE-SEDEC (16h10 e 16h28)"},
+ {t:T(16,15,0),cat:"al",mun:"Duque de Caxias",lvl:1,tit:"Cell Broadcast de alagamento — Miguel Pereira e Duque de Caxias",txt:"Primeiros alertas de alagamento do evento. Seguem-se Rio Bonito (15h25), Tanguá e Barra do Piraí (15h30), Mendes (15h40), Engenheiro Paulo de Frontin (15h50), Armação dos Búzios e Valença (16h50).",src:"CEMADEN-RJ"},
+ {t:T(16,15,5),ap:"tarde de 16/12, pela ordem das mensagens",cat:"me",mun:"Miguel Pereira",lvl:1,tit:"Miguel Pereira: 57,0 mm em 1 h (MUITO FORTE)",txt:"Maior leitura horária recebida no evento. Na sequência, Duque de Caxias chega a 51,4 mm/1 h e Rio Bonito a 53,4 e 55,8 mm/1 h.",src:"Painel Integrado CEMADEN-RJ/SEDEC"},
+ {t:T(16,15,24),cat:"rl",mun:null,tit:"Energia: 56.292 unidades consumidoras sem energia",txt:"88 municípios; Carmo (94,07%) e Paraíba do Sul (26,58%) entre os mais atingidos.",src:"ANEEL (via FE-SEDEC)"},
+ {t:T(16,15,48),cat:"al",mun:"Barra do Piraí",lvl:1,tit:"Cell Broadcast de deslizamento — Barra do Piraí",txt:"Acumulados de 24 h, 96 h e 30 dias em todo o município: “Evite áreas de risco… procure os Pontos de Apoio”.",src:"CEMADEN-RJ"},
+ {t:T(16,16,31),cat:"im",mun:"Vassouras",lvl:2,tit:"Vassouras: córrego transborda e isola localidades",txt:"Túnel sob a BR-393 tomado pela água em Santa Amália; BR-393 alagada no trevo com Mendes e Barra do Piraí; Estrada Teixeira Leite sem acesso, isolando áreas rurais e o Aterro Sanitário.",src:"Flash FE-SEDEC (17h44)",url:IG("reel/DhBXBBgpR8V")},
+ {t:T(16,16,40),cat:"im",mun:"Barra Mansa",lvl:2,tit:"Barra Mansa: alagamentos e enxurradas em vários bairros",txt:"Quase 50 mm em 30 min; veículos arrastados, asfalto destruído, cobertura de estacionamento de supermercado desaba parcialmente (sem vítimas) e água invade casas no KM4.",src:"g1 · Flashes FE-SEDEC",url:G1_BM},
+ {t:T(16,17,4),cat:"im",mun:"Valença",lvl:2,tit:"Valença: Quirino completamente alagado",txt:"Correnteza de água barrenta atinge casas e garagens e ilha um carro; ruas do Centro alagadas.",src:"Flash FE-SEDEC (17h39)",url:IG("reel/DhBT1AOTech")},
+ {t:T(16,17,16),cat:"oc",mun:"Duque de Caxias",lvl:2,tit:"Deslizamentos em Duque de Caxias e Valença",txt:"Taquara (Duque de Caxias, 17h16): casa atingida, sem vítimas. RJ-143 (Valença–Juparanã, 17h25): 1 pessoa possivelmente presa ou soterrada entre duas barreiras — desfecho não consta nos registros.",src:"CEstAD/CBMERJ"},
+ {t:T(16,17,31),cat:"im",mun:"Paty do Alferes",lvl:2,tit:"Paty do Alferes: mais de 60 mm e vários pontos de alagamento",txt:"Bela Vista, Palmares e Monte Alegre alagados; no Recanto, rio cheio e moradores da beira do rio avisados para sair de casa.",src:"Flash FE-SEDEC",url:IG("reels/DhBUn49z8vK")},
+ {t:T(16,17,45),ap:"pela ordem das mensagens",cat:"me",mun:"São Gonçalo",lvl:1,tit:"São Gonçalo: 50,2 mm em 1 h (MUITO FORTE)",txt:"Alagamentos em Alcântara, Boa Vista, Gradim, Neves e Avenida Maricá (Flash das 18h14).",src:"Painel Integrado CEMADEN-RJ/SEDEC · Flash FE-SEDEC"},
+ {t:T(16,17,51),cat:"me",mun:"Paracambi",lvl:2,tit:"Paracambi: 79 mm em 4 h e rios em elevação",txt:"Rio dos Macacos em 3,20 m (17h45) e Lages em 3,39 m (17h51); enxurrada na Cascata e deslizamento na RJ-127, com interdição.",src:"Prefeitura de Paracambi · REDEC 6 (Flash das 21h08)"},
+ {t:T(16,18,8),cat:"im",mun:"Petrópolis",lvl:2,tit:"Petrópolis: árvore derruba postes no Bonfim; Serra fecha de novo",txt:"À noite, a subida da Serra (BR-040) é fechada após queda de árvore e deslizamento de barreira.",src:"Flashes FE-SEDEC (18h08 e 19h51)"},
+ {t:T(16,19,14),cat:"im",mun:"Carmo",lvl:2,tit:"Carmo: árvore sobre a rede de alta tensão interdita a RJ-144",txt:"Fazenda Catarina; Light, Corpo de Bombeiros, Defesa Civil e guardas no local, sem vítimas.",src:"Flash FE-SEDEC (19h51)",url:IG("reel/DhBplcivdwy")},
+ {t:T(16,19,20),cat:"rl",mun:null,tit:"Energia: 152.191 unidades consumidoras sem energia",txt:"Engenheiro Paulo de Frontin (87,68%) e Santa Maria Madalena (74,39%) em situação crítica.",src:"ANEEL (via FE-SEDEC)"},
+ {t:T(16,19,25),ap:"consolidado em 16/12",cat:"rl",mun:null,tit:"RDMO-H 098/2026 — ciclo de 16/12 (00h–19h)",txt:"Severidade ALTA em 4 REDECs; risco hidrológico ALTO em 19 municípios e de deslizamento ALTO em 6; 48 ocorrências SisGeO; rajada máxima de 76,7 km/h em Resende.",src:"FE-SEDEC/NI²AD"},
+ {t:T(16,20,28),cat:"me",mun:"Duque de Caxias",lvl:2,tit:"Duque de Caxias: Rio Capivari acima da cota de transbordo",txt:"3,90 m na Ponte de Ferro (cota de 3,80 m); inundação fluvial no SisGeO às 20h28.",src:"SisGeO · Flash FE-SEDEC (09h de 17/12)"},
+ {t:T(16,21,1),cat:"al",mun:"Pinheiral",lvl:1,tit:"Cell Broadcast — Pinheiral; alerta extremo no Sul Fluminense",txt:"Permanência de chuvas intensas em Pinheiral (21h01). Em Barra Mansa, alerta extremo de transbordamento do Rio Barra Mansa até 00h50 e 2 sirenes mobilizadas às 22h40.",src:"CEMADEN-RJ · Defesa Civil de Barra Mansa"},
+ {t:T(17,2,33),cat:"me",mun:"Barra Mansa",lvl:2,tit:"Rios Paraíba do Sul e Barra Mansa transbordam",txt:"Paraíba do Sul em 4,37 m e subindo; Barra Mansa estabilizado em 2,71 m; pontos de apoio em dois colégios municipais; alerta severo de inundação até 13h.",src:"Defesa Civil de Barra Mansa (boletim das 02h33)"},
+ {t:T(17,3,40),cat:"im",mun:"Barra do Piraí",lvl:3,tit:"Barra do Piraí: desabamento de edificação — 1 óbito e 1 ferido",txt:"Beco Alberto Labeca, 42 (Nossa Senhora de Santana). Duas vítimas soterradas: a mulher foi retirada às 04h45, com óbito atestado pelo SAMU; o homem, consciente, foi levado à Santa Casa (classificação verde).",src:"CEstAD/CBMERJ (C20260333732) · Atualização FE-SEDEC (05h10)",url:G1_BP},
+ {t:T(17,4,20),cat:"rl",mun:null,tit:"Energia: 43.476 UCs sem energia (−71,4%)",txt:"Santa Maria Madalena ainda com 69,96% e Trajano de Moraes com 23,45%.",src:"ANEEL (via FE-SEDEC)"},
+ {t:T(17,7,21),cat:"im",mun:"Rio de Janeiro",lvl:2,tit:"Rio de Janeiro: alagamentos em Jacarepaguá",txt:"Estrada André Rocha com água acima de 1,5 m e casas possivelmente atingidas; bolsão na Rua Vila Aurora (Curicica). Em Vila Isabel, sobrado desocupado desaba parcialmente (08h36).",src:"Flashes FE-SEDEC · CEstAD"},
+ {t:T(17,7,43),cat:"rp",mun:"Paty do Alferes",tit:"Paty do Alferes comunica intenção de decretar SE",txt:"",src:"Painel Integrado FE-SEDEC"},
+ {t:T(17,8,0),cat:"al",mun:"Paraíba do Sul",lvl:1,tit:"IDAP de 17/12 e Cell Broadcast de inundação em Paraíba do Sul",txt:"Novo IDAP das 08h00 de 17/12 às 00h00 de 18/12; alerta pela permanência da inundação do Rio Paraíba do Sul, com risco hidrológico MUITO ALTO (08h10).",src:"CEMADEN-RJ"},
+ {t:T(17,9),cat:"rl",mun:null,tit:"Flash de Danos Humanos FE-SEDEC — 09h de 17/12",txt:"Óbito em Barra do Piraí; 2 desabrigados em Paracambi; vítima a confirmar na RJ-143 (Valença); deslizamento sem vítimas em Duque de Caxias. O quadro também traz municípios de eventos anteriores, que não entram neste painel.",src:"FE-SEDEC"},
+ {t:T(17,10,30),cat:"im",mun:"Três Rios",lvl:2,tit:"Três Rios interdita três pontes pela cheia do Paraíba do Sul",txt:"Pontes do SESI, do Clube Independência e da Ilha do Sola.",src:"Flash FE-SEDEC",url:IG("reels/DhDLZvzx8Ht")},
+ {t:T(17,10,45),cat:"im",mun:"Barra do Piraí",lvl:2,tit:"Barra do Piraí: deslizamento atinge casa no Boa Sorte",txt:"As 7 pessoas saíram; imóvel interditado pela Defesa Civil Municipal; escoramento para resgatar um cão soterrado.",src:"CEstAD/CBMERJ (C20260333932)"},
+ {t:T(17,11,31),cat:"oc",mun:"Arraial do Cabo",lvl:2,tit:"Arraial do Cabo e Niterói: muro e casa desabam",txt:"Muro de contenção atinge casa na Praia dos Anjos (11h31), sem vítimas; desabamento de residência no Fonseca, Niterói (11h56), com vítima liberada no local.",src:"CEstAD/CBMERJ"},
+ {t:T(17,11,40),cat:"im",mun:"Itaperuna",lvl:2,tit:"Itaperuna: cratera na Avenida Zulamith Bittencourt",txt:"",src:"Flash FE-SEDEC (15h07)",url:IG("reel/DhDiMr0AMWh")},
+ {t:T(17,14,15),cat:"al",mun:"Mendes",lvl:1,tit:"Cell Broadcast — Mendes (Rio Sacra Família) e Paracambi (deslizamento, 16h00)",txt:"Únicos Cell Broadcast de 17/12 depois das 08h.",src:"CEMADEN-RJ"},
+ {t:T(17,15,20),cat:"rp",mun:"Paty do Alferes",tit:"Ajuda humanitária para Paty do Alferes",txt:"50 colchões e 50 kits dormitório (Termo nº 263/2026) saem do CApLog/SEDEC para o Ceasa de Paty do Alferes.",src:"DGDEC/CApLog"},
+ {t:T(17,19,36),ap:"consolidado em 17/12",cat:"rl",mun:null,tit:"RDMO-H 099/2026 — ciclo de 17/12 (00h–19h)",txt:"Sem REDEC em severidade ALTA; 21 municípios em risco hidrológico ALTO ou MUITO ALTO (Paraíba do Sul); 41 ocorrências SisGeO, com 3 vítimas; 5 reservatórios em atenção. Nota Técnica (consolidado geral): 65 desabrigados, 366 desalojados, 18.156 outros afetados e 2 óbitos, sem vínculo declarado com as ocorrências do ciclo.",src:"FE-SEDEC/NI²AD"},
+ {t:T(17,22,20),cat:"rp",mun:"Paracambi",tit:"Paracambi publica o decreto de SE (Nível II)",txt:"Decreto nº 6.559/2026, por chuvas intensas de 16/12.",src:"REDEC 6 – Sul II"},
+ {t:T(17,23,1),cat:"rl",mun:"Niterói",tit:"REDEC 3: balanços de Niterói e São Gonçalo",txt:"Niterói: 29 ocorrências, 11 desalojados, 1 desabrigado e 1 vítima não fatal. São Gonçalo: 19 ocorrências, sem danos humanos.",src:"REDEC 3 – Metropolitana"},
+ {t:T(18,10,2),cat:"rp",mun:"Paraíba do Sul",tit:"Paraíba do Sul decreta SE Nível II",txt:"Decreto nº 3.474, de 17/12/2026.",src:"REDEC 5 · Painel Integrado FE-SEDEC"},
+ {t:T(18,14,7),cat:"rp",mun:"Valença",tit:"REDEC 5 em Valença",txt:"Assessoria à COMPDEC no levantamento de danos e alinhamento para eventual SE Nível II.",src:"REDEC 5 – Sul I"},
+ {t:T(18,19,43),cat:"rp",mun:"Paty do Alferes",tit:"Paty do Alferes decreta SE Nível II",txt:"Decreto nº 10.255, de 18/12/2026.",src:"Painel Integrado FE-SEDEC"}
 ];
-// marcos do Painel de Chuvas (Matriz ICR) na linha do tempo
-ICR_ORD.forEach(m=>{const o=ICR[m];EV.push({t:o.t+1,ap:"registro consolidado, sem horário",cat:"im",mun:m,lvl:o.g>=2?3:2,tit:`${m}: ${o.g?"grau "+o.g:"abaixo do grau 1"} na Matriz ICR`,txt:`Painel de Chuvas, evento de 16/12: ${ICRL[o.g].toLowerCase()} — índice ${o.idx}/30; ${o.pos}º do evento.${o.obs[8]&&/SE/.test(o.obs[8])?" "+o.obs[8]+".":""}`,src:"Painel de Chuvas — Matriz ICR"})});
-
+ICR_ORD.forEach(m=>{const o=ICR[m];EV.push({t:o.t+1,ap:"registro consolidado, sem horário",cat:"im",mun:m,lvl:o.g>=2?3:2,tit:`${m}: ${o.g?"grau "+o.g:"abaixo do grau 1"} na Matriz ICR`,txt:`Painel de Chuvas, evento de 16/12: ${ICRL[o.g].toLowerCase()} — índice ${o.idx}/30; ${o.pos}º do evento.`,src:"Painel de Chuvas — Matriz ICR"})});
 const MARKS=[];
 const CATS={al:["Alerta e alarme","#7b1fa2"],me:["Chuva e rios","#1565c0"],oc:["Ocorrência SisGeO","#3f5563"],im:["Danos e impactos","#c62828"],rp:["Resposta","#0f766e"],md:["Mídia e redes","#d6336c"],rl:["Registros","#b26a00"]};
 
 /* =====================================================================
    TEXTOS DO PAINEL (específicos do evento)
    ===================================================================== */
+const N_=v=>v.toLocaleString("pt-BR");
 const TXT={
- evento:"Evento de chuvas de 16/12/2026",
- nr:["Óbitos","1 · Barra do Piraí (17/12)"],
- foco:["Miguel Pereira","Barra do Piraí","Paty do Alferes","Duque de Caxias","Rio Bonito","Valença","Paracambi","Petrópolis","Niterói","Barra Mansa"],
- tldays:[[T(16,0),"QUA 16"],[T(16,6),"06h"],[T(16,12),"12h"],[T(16,18),"18h"],[T(17,0),"QUI 17"],[T(17,6),"06h"]],
- segd_icr:"Grau de impacto de cada município na Matriz ICR do Painel de Chuvas, evento de 16/12/2026. Registro consolidado, sem horário: aparece a partir do primeiro registro de cada município nas fontes do evento (ou às 19h, quando não há).",
- segd_ris:"Risco CEMADEN-RJ segundo o RDMO-H 098: ALTO em 19 municípios (hidrológico) e em 6 (deslizamento). Sem horário por município: aparece no limite superior de cada janela de atualização (17h47 e 18h11).",
+ evento:"Evento de chuvas de 16/12/2026 e desdobramentos (até 18/12)",
+ foco:["Paty do Alferes","Barra do Piraí","Paracambi","Miguel Pereira","Valença","Vassouras","Barra Mansa","Paraíba do Sul","Três Rios","Duque de Caxias","Niterói","São Gonçalo"],
+ tldays:[[T(16,0),"QUA 16"],[T(16,12),"12h"],[T(17,0),"QUI 17"],[T(17,12),"12h"],[T(18,0),"SEX 18"],[T(18,12),"12h"]],
+ segd_icr:"Grau de impacto de cada município na Matriz ICR do Painel de Chuvas, evento de 16/12/2026. Registro consolidado, sem horário: aparece a partir do primeiro registro de cada município nas fontes do evento (ou às 19h de 16/12, quando não há).",
+ segd_ris:"Risco CEMADEN-RJ segundo os RDMO-H 098 (16/12) e 099 (17/12): ALTO em 19 municípios em 16/12 e em 21 em 17/12, com Paraíba do Sul em MUITO ALTO. Mova a linha do tempo para ver a evolução.",
  leg_icr:"Matriz ICR · evento de 16/12",
- cb_sub:()=>`Tipo SEVERO · ${CB.length} envios em ${CBMUNS.length} municípios (RDMO-H 098) · ${CB.filter(c=>!c.sh).length} mensagens recebidas com texto e horário · fonte: CEMADEN-RJ`,
- risco_sub:`RDMO-H 098 (extração de 16/12 às 19h18) · severidade meteorológica ALTA em ${SEV_ALTA}`,
- al_pend:"<b>A informar:</b> horários e textos dos 13 Cell Broadcast que só aparecem no RDMO-H 098 (Saquarema, Quissamã, Nova Iguaçu, Iguaba Grande, Cabo Frio, Niterói, Rio das Flores, Vassouras, Mendes, Engenheiro Paulo de Frontin, Armação dos Búzios, Valença e o de deslizamento de Barra do Piraí); horários dos toques de aviso; SMS 40199 citados na Matriz ICR. O RDMO-H 098 também pede esses horários ao CEMADEN-RJ.",
- me_note:"“≈” = horário aproximado: as imagens do Painel Integrado chegaram encaminhadas, sem o horário da leitura, e foram ordenadas pela sequência das mensagens (entre o Flash das 14h50 e o vento das 15h09). O RDMO-H 098 descreve chuva forte na região Metropolitana e fraca a moderada nas demais até as 19h; para depois das 19h, chuva fraca a moderada em todo o estado, com pancadas pontualmente fortes.",
- res_tit:"Reservatórios (ANA/SAR) — referência 15/12",
- res_note:"“~” = classificação aproximada pela cota (RDMO-H 098): “atenção (aproximado)” indica nível nos 20% inferiores da faixa observada, isto é, tendência de esvaziamento, e não proximidade de limite operacional. Nilo Peçanha (~5,1%) é o único em atenção.",
- vento_note:"Seis estações atingiram vento forte (≥ 54 km/h); nenhuma chegou ao limiar de vendaval (≈ 88 km/h). Três Rios (A625) sem dado de rajada. Máxima de 37,7 °C em Campos dos Goytacazes e umidade mínima de 41% em Cambuci (INMET); mínima prevista de 15 °C na região Serrana.",
- me_pend:"<b>A informar:</b> horários exatos das leituras do Painel Integrado; acumulados em 24 h do evento (pedidos pelo RDMO-H 098 ao CEMADEN-RJ); local da inundação/enxurrada registrada em Três Rios e em Paty do Alferes; situação do Rio Soberbo após o alerta.",
- oc_tit:"Ocorrências SisGeO/CBMERJ — 16/12 (00h às 19h)",
- oc_sub:()=>`${SIS_META.total} registros em ${SIS_META.mun} municípios (${SIS_META.abertas} abertos e ${SIS_META.fechadas} fechados) · RDMO-H 098/2026`,
- oc_pend:"<b>A informar:</b> ocorrências da noite de 16/12 e da madrugada de 17/12 (ciclo 099/2026), incluindo o deslizamento com óbito em Barra do Piraí; desfecho das 16 ocorrências abertas. Miguel Pereira não tem registro na Matriz ICR de 16/12; Paty do Alferes não tem ocorrência no SisGeO deste lote.",
- mu_tot:()=>[["1","óbito (Barra do Piraí, madrugada de 17/12)"],["1","ferido (Barra do Piraí)"],["1","município com SE (Paty do Alferes)"],["1","com intenção de SE (Paracambi)"],["a informar","desalojados e desabrigados"]],
- mu_pend:"<b>A informar:</b> desalojados de Paty do Alferes (registrados na Matriz ICR, sem número); desalojados e desabrigados de Barra do Piraí; danos em Miguel Pereira; Nota Técnica do evento.",
+ cb_sub:()=>`Tipo SEVERO · ${CB.length} envios em ${CBMUNS.length} municípios — ${CB.filter(c=>c.t<T(17,0)).length} em 16/12 e ${CB.filter(c=>c.t>=T(17,0)).length} em 17/12 · fonte: CEMADEN-RJ (horário da mensagem)`,
+ risco_sub:"RDMO-H 098 (extração de 16/12 às 19h18) e 099 (17/12 às 19h36) · severidade ALTA em Baixada Fluminense, Metropolitana, Sul I e Baixada Litorânea só em 16/12",
+ al_pend:"<b>Divergências de horário:</b> o RDMO-H 099 registra os Cell Broadcast de Mendes às 14h37 e de Paracambi às 16h08 (mensagens: 14h15 e 16h00); o Painel Integrado registra os envios alguns minutos depois do horário das mensagens. Os horários dos toques de aviso são os da postagem no Painel Integrado (≈); o RDMO-H 099 pede ao CEMADEN-RJ a confirmação da data do toque de Teresópolis. <b>Fora do recorte:</b> IDAP de 18/12 (15h44) e Cell Broadcast de Barra do Piraí em 18/12 (16h36), de nova chuva.",
+ me_note:"“≈” = horário aproximado: as imagens do Painel Integrado de Monitoramento chegaram encaminhadas, sem o horário da leitura, e foram ordenadas pela sequência das mensagens, entre registros com horário (Flash das 14h50 e prints de vento das 15h09, 16h10, 17h16 e 21h33). Acumulados de 4 h, 6 h ou “pouco tempo” vêm dos Flashes e das prefeituras.",
+ res_tit:"Reservatórios (ANA/SAR) — referência 16/12",
+ res_note:"RDMO-H 099: cinco reservatórios em atenção — Anta (~11,1%), Fontes (~0,0%) e Rosal (~17,6%), aproximados pela cota (tendência de esvaziamento, não limite operacional), e Santana (39,42%) e Tocos (38,29%), oficiais, logo abaixo de 40%. Na referência de 15/12 (RDMO-H 098), só Nilo Peçanha (~5,1%) estava em atenção.",
+ vento_note:"Em 16/12, seis estações passaram de 54 km/h (vento forte), sem chegar ao vendaval (≈ 88 km/h); em 17/12, a maior rajada foi de 44,6 km/h (Campos dos Goytacazes). Máximas de 37,7 °C em Campos dos Goytacazes (16/12) e 31,7 °C em Cambuci (17/12).",
+ me_pend:"<b>A informar:</b> horários exatos das leituras do Painel Integrado; acumulados em 24 h e 72 h do evento (pedidos pelos RDMO-H ao CEMADEN-RJ); conteúdo do print “maiores acumulados em 24 h”, que chegou sem texto.",
+ oc_tit:"Ocorrências SisGeO/CBMERJ — 16 e 17/12",
+ oc_sub:()=>`${SIS_META.total} registros em ${SIS_META.mun} municípios (${SIS_META.fechadas} atendidos e ${SIS_META.abertas} abertos nos RDMO-H) · Painel Integrado FE-SEDEC e RDMO-H 098 e 099/2026`,
+ oc_pend:"<b>A informar:</b> desfecho das ocorrências abertas; desfecho da ocorrência da RJ-143 em Valença (vítima possivelmente soterrada). Ocorrências municipais (Niterói, 29; São Gonçalo, 19) estão nas fichas dos municípios e não entram na contagem do SisGeO.",
+ mu_tot:()=>[["1","óbito — Barra do Piraí (17/12, 03h40)"],["2","feridos — Barra do Piraí e Niterói (vítima não fatal)"],[N_(TOT.desab),"desabrigados — Paty do Alferes (42), Barra do Piraí (7), Paracambi (2) e Niterói (1)"],[N_(TOT.desal),"desalojados — Três Rios (24), Niterói (11), Vassouras (11), Paty do Alferes (3) e Arraial do Cabo (1)"],[N_(TOT.afet),"outros afetados — Paty do Alferes (4.526) e Três Rios (108)"],["3","decretos de SE (Paracambi, Paraíba do Sul e Paty do Alferes)"]],
+ mu_pend:()=>`<b>Números preliminares.</b> A maior parte vem do retrato diário de 17/12 do Painel Integrado (status PRELIMINAR) e dos informes das REDECs. A Nota Técnica do RDMO-H 099 (65 desabrigados, 366 desalojados, 18.156 outros afetados e 2 óbitos) é um consolidado geral, sem município e sem vínculo com o evento, e não é usada como total. <b>Ainda sem vínculo confirmado com este evento (não somados):</b> ${DANOS_CONF.map(x=>`${x[0]} — ${x[1]}`).join("; ")}.`,
  icr_sub:"Painel de Chuvas · evento de 16/12/2026, ordenado por grau e índice · 10 critérios com peso de 1 a 3; o índice (0 a 30) é a soma dos pesos e ordena o ranking",
  icr_tot_last:["1","óbito · Barra do Piraí"],
- icr_note:"Critérios, pesos e itens reproduzem os registros de cada município no Painel de Chuvas (planilha lida em 21/12/2026). O grau segue a regra da Matriz ICR: pelo menos 5 critérios no nível ou acima. A planilha também tem registros de um evento de 15/12 (Duque de Caxias, Nova Iguaçu, Barra do Piraí, Belford Roxo e Magé), que não entram neste painel.",
- assess:"<b>Atuação das REDECs e da FE-SEDEC a informar.</b> Este primeiro lote traz só o Flash Operacional de Miguel Pereira (14h50) e o RDMO-H 098. Aguardando as Mobilizações Operacionais das REDECs (Sul I — Barra do Piraí, Valença, Paty do Alferes; Sul II — Miguel Pereira, Paracambi; Baixada Fluminense; Baixada Litorânea), o Gabinete de Crise de Paty do Alferes e o maquinário do GRAC.",
- gantt:[T(16,12),T(17,12),[T(16,12),T(16,18),T(17,0),T(17,6),T(17,12)]],
- se_sub:`Fonte: Painel de Chuvas — Matriz ICR · <a href="${SE_PAINEL}" target="_blank" rel="noopener">Painel de SE e Ajuda Humanitária ↗</a>`,
- se_note:()=>`<b>Intenção de SE:</b> ${SE_INT.map(x=>`${x[0]} — ${x[1]}`).join("; ")}. <b>SE por outros eventos:</b> ${SE_OUT.map(x=>`${x[0]} — ${x[1]}`).join("; ")}.`,
- md_pend:"<b>Também a informar:</b> matérias e postagens do lote seguinte.",
+ icr_note:"Critérios, pesos e itens reproduzem os registros de cada município no Painel de Chuvas (planilha relida em 21/12/2026, sem registros novos). O grau segue a regra da Matriz ICR: pelo menos 5 critérios no nível ou acima. Registros de um evento de 15/12 (Duque de Caxias, Nova Iguaçu, Barra do Piraí, Belford Roxo e Magé) ficam fora. Miguel Pereira, Paraíba do Sul e Paty do Alferes têm impactos relevantes nas outras fontes; só Paty do Alferes está na Matriz ICR.",
+ assess:"<b>Paty do Alferes e Paraíba do Sul — 17/12:</b> REDEC 5 (TC BM Giselle Bomfim, TC BM Bruno Cardoso e Subten BM Clair) orientou os coordenadores municipais sobre avaliação de danos, decretação de SE Nível II e registro das áreas afetadas por chuvas intensas e inundação; os dois decretaram SE (17 e 18/12).<br><b>Paty do Alferes — ajuda humanitária:</b> 50 colchões e 50 kits dormitório (Termo nº 263/2026) enviados em 17/12; 180 cestas básicas e 180 kits de limpeza em tratativa com a SEDSODH.<br><b>Paracambi:</b> REDEC 6 acompanhou do primeiro informe (16/12, 21h08) à publicação do decreto de SE (17/12, 22h20).<br><b>Trajano de Moraes — 17/12:</b> REDEC 8 no gabinete do prefeito; o município decidiu, inicialmente, não decretar SE e vai pedir apoio do Estado para estradas vicinais.<br><b>Valença — 18/12:</b> REDEC 5 assessorou a COMPDEC no levantamento de danos e no alinhamento para eventual SE Nível II.<br><b>Niterói e São Gonçalo:</b> balanços consolidados pela REDEC 3. <b>Arraial do Cabo:</b> informe da REDEC 9.<br><b>Fora do recorte:</b> REDEC 8 em Cordeiro e Duas Barras na manhã de 16/12 (pendências do S2ID/FIDE das SE de 04/12) e REDEC 11 em Porciúncula em 18/12 (ponte com risco de colapso, sem vínculo informado com este evento).",
+ gantt:[T(16,20),T(18,22),[T(17,0),T(17,12),T(18,0),T(18,12)]],
+ se_sub:`Fontes: REDEC 5 e 6, Painel Integrado FE-SEDEC (decretos) · <a href="${SE_PAINEL}" target="_blank" rel="noopener">Painel de SE e Ajuda Humanitária ↗</a>`,
+ se_note:()=>`<b>Sem decreto por este evento:</b> ${SE_INT.map(x=>`${x[0]} — ${x[1]}`).join("; ")}. <b>SE por outros eventos:</b> ${SE_OUT.map(x=>`${x[0]} — ${x[1]}`).join("; ")}.`,
+ md_pend:"<b>Instagram:</b> os posts não abrem para leitura automática; títulos e resumos vêm dos Flashes FE-SEDEC.",
  kpi:{
-  al:()=>`${CB.length} Cell Broadcast em ${CBMUNS.length} municípios · 1 IDAP · toques de aviso em 5 municípios`, al_f:"CEMADEN-RJ / SEDEC-RJ · RDMO-H 098",
-  me:"57,0 mm em 1 h em Miguel Pereira · 50 a 53 mm/h em Rio Bonito, Duque de Caxias e Valença (Matriz ICR) · cabeça d’água no Rio Soberbo", me_f:"CEMADEN-RJ · INMET · ANA · FE-SEDEC",
-  oc_f:"SisGeO/CBMERJ (RDMO-H 098) · Matriz ICR",
-  im:"1 óbito e 1 ferido em Barra do Piraí · desalojados em Paty do Alferes (número a informar)", im_f:"Números municipais em consolidação",
-  rd:()=>`${MOB.length} mobilizações recebidas · ${Object.keys(RESP_MUN).length} municípios apoiados`, rd_f:"Mobilizações Operacionais das REDECs (a receber)",
-  rp:"Paty do Alferes decretou SE · Paracambi com intenção de SE · Gabinetes de Crise", rp_f:"Painel de Chuvas — Matriz ICR",
+  al:()=>`${CB.length} Cell Broadcast em ${CBMUNS.length} municípios · 2 IDAP · toques de aviso em 5 municípios`, al_f:"CEMADEN-RJ / SEDEC-RJ · RDMO-H 098 e 099",
+  me:"57,0 mm/1 h em Miguel Pereira · 79 mm em 4 h em Paracambi · cheias do Paraíba do Sul, do Barra Mansa e do Capivari", me_f:"CEMADEN-RJ · INMET · ANA · FE-SEDEC · prefeituras",
+  oc_f:"SisGeO/CBMERJ (Painel Integrado FE-SEDEC e RDMO-H 098 e 099) · Matriz ICR",
+  im:()=>`1 óbito · ${TOT.desab} desabrigados · ${TOT.desal} desalojados (preliminar)`, im_f:"Números municipais preliminares",
+  rd:()=>`${MOB.length} mobilizações e informes · ${Object.keys(RESP_MUN).length} municípios`, rd_f:"REDECs 3, 5, 6, 8 e 9 · DGDEC",
+  rp:"SE em Paracambi, Paraíba do Sul e Paty do Alferes · ajuda humanitária para Paty do Alferes", rp_f:"REDECs · DGDEC · Painel Integrado FE-SEDEC",
   icr_f:"Painel de Chuvas — Matriz ICR"
  },
- hchips:()=>[["Matriz ICR",`${ICR_ORD.length} municípios · grau máx. ${Math.max(...Object.values(ICRG))}`],["Mais impactado",`${ICR_ORD[0]} · ${ICR[ICR_ORD[0]].idx}/30 · SE`],["Maior chuva",`${fmt1(CHUVA[0][1])} mm/${CHUVA[0][2]} · ${CHUVA[0][0]}`],["Cell Broadcast",`${CB.length} envios · ${CBMUNS.length} municípios`],["Ocorrências SisGeO",`${SIS.length} · ${SIS_META.mun} municípios`],["Óbitos","1 · Barra do Piraí (madrugada de 17/12)"],["Última informação","RDMO-H 098 · Matriz ICR (21/12)"]],
+ hchips:()=>[["Matriz ICR",`${ICR_ORD.length} municípios · grau máx. ${Math.max(...Object.values(ICRG))}`],["Maior chuva",`${fmt1(CHUVA_1H[0][1])} mm/1 h · ${CHUVA_1H[0][0]}`],["Cell Broadcast",`${CB.length} envios · ${CBMUNS.length} municípios`],["Ocorrências SisGeO",`${SIS.length} · ${SIS_META.mun} municípios`],["Danos humanos",`1 óbito · ${TOT.desab} desabrigados · ${TOT.desal} desalojados`],["Decretos de SE",`${SEP.length} · ${SEP.map(x=>x.m).join(", ")}`],["Última informação","RDMO-H 099 · Painel Integrado (21/12)"]],
  kp:()=>[
   ["icr","icr","Municípios com impacto",`${ICR_ORD.length} <small>Matriz ICR</small>`,`${GN(3)} grau 3 · ${GN(2)} grau 2 · ${GN(1)} grau 1 · evento de 16/12`,`Mais impactado: ${ICR_ORD[0]} (${ICR[ICR_ORD[0]].idx}/30)`],
-  ["al","al","Alertas emitidos",`${CB.length} <small>Cell Broadcast</small>`,`${CBMUNS.length} municípios · IDAP para todo o estado · toques de aviso em 5 municípios`,`Risco ALTO: 19 municípios (hidrológico) e 6 (deslizamento) · severidade ALTA em 4 REDECs`],
-  ["me","me","Maior chuva",`${fmt1(CHUVA[0][1])} <small>mm/1 h</small>`,`Miguel Pereira (chuva muito forte) · 53 mm/h em Rio Bonito e 50 mm/h em Duque de Caxias e Valença`,"Cabeça d’água no Rio Soberbo (Guapimirim)"],
-  ["oc","oc","Ocorrências SisGeO",`${SIS.length} <small>em ${SIS_META.mun} municípios</small>`,`43 cortes de árvore e 5 deslizamentos/desabamentos · ${SIS_META.abertas} abertas às 19h`,"Deslizamentos em Duque de Caxias, Valença e Barra do Piraí"],
-  ["im","im","Óbitos",`1 <small>Barra do Piraí</small>`,`Deslizamento atinge casa na madrugada de 17/12 · 1 ferido · desalojados em Paty do Alferes (a informar)`,"Desalojados e desabrigados em consolidação"],
-  ["rp","rp","Decretos de SE",`${SEP.length} <small>município</small>`,`Paty do Alferes (Matriz ICR) · Paracambi com intenção de SE`,"Atuação das REDECs a informar"]
+  ["al","al","Alertas emitidos",`${CB.length} <small>Cell Broadcast</small>`,`${CBMUNS.length} municípios · 2 IDAP · toques de aviso em 5 municípios e sirenes em Barra Mansa`,`Risco ALTO: 19 municípios em 16/12 e 21 em 17/12 · Paraíba do Sul em MUITO ALTO`],
+  ["me","me","Maior chuva",`${fmt1(CHUVA_1H[0][1])} <small>mm/1 h</small>`,`${CHUVA_1H[0][0]} · 79 mm em 4 h em Paracambi · ~70 mm em poucas horas em Barra Mansa`,"Rios Paraíba do Sul, Barra Mansa e Capivari transbordam"],
+  ["oc","oc","Ocorrências SisGeO",`${SIS.length} <small>em ${SIS_META.mun} municípios</small>`,`16 e 17/12 · ${SIS.filter(o=>o[2]==="DD").length} deslizamentos/desabamentos · ${SIS_META.abertas} abertas nos RDMO-H`,"Desabamento com óbito em Barra do Piraí (17/12, 03h40)"],
+  ["im","im","Danos humanos",`1 <small>óbito</small>`,`${TOT.desab} desabrigados · ${TOT.desal} desalojados · ${N_(TOT.afet)} afetados (preliminar)`,"Paty do Alferes com 42 desabrigados"],
+  ["rp","rp","Decretos de SE",`${SEP.length} <small>municípios</small>`,`Paracambi (17/12) · Paraíba do Sul (17/12) · Paty do Alferes (18/12)`,"REDECs 5 e 6 na assessoria · ajuda humanitária para Paty"]
  ]
 };
 
@@ -1604,7 +1929,7 @@ function munTbl(list){return `<div class="tbl"><table><thead><tr><th>Município<
 function muHTML(){const list=sel(munList());
   return `<h3>Municípios com registro no evento</h3><div class="sub">Ordenados pelo ranking da Matriz ICR (índice de impacto) · clique na linha para abrir a ficha</div>`+munTbl(list)
   +`<div style="margin-top:18px">${H3("Totais")}<div class="mini" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">${TXT.mu_tot().map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>
-  <div class="pend">${TXT.mu_pend}</div>
+  <div class="pend">${TXT.mu_pend()}</div>
   ${ACOMP.length?`${H3("Também no Monitoramento FE-SEDEC — eventos anteriores",16)}<div class="callout">Municípios atingidos por eventos anteriores. Esses números <b>não são somados</b> neste painel:<br>${ACOMP.map(([m,t,k])=>`<b>${m}:</b> ${t} · <a href="${LINK_ANT[k]}" target="_blank" rel="noopener">painel do evento ↗</a>`).join("<br>")}</div>`:""}</div></div>`}
 
 // ---- Matriz ICR
@@ -1648,6 +1973,7 @@ function meHTML(){const ch=CHUVA.filter(c=>inSel(c[0]));const mx=CHUVA[0][1];
    <div class="small" style="margin-top:6px">${TXT.res_note}</div>
    ${H3("Vento (INMET)",18)}<div class="tbl"><table><thead><tr><th>Estação</th><th>REDEC</th><th class="n">Rajada (km/h)</th><th>Observação</th></tr></thead><tbody>${VENTO.map(v=>`<tr><td>${v[0]}</td><td>${v[1]}</td><td class="n ${v[2]>=54?"mx":""}">${fmt1(v[2])}</td><td class="small">${v[3]}</td></tr>`).join("")}</tbody></table></div>
    <div class="small" style="margin-top:6px">${TXT.vento_note}</div>
+   ${H3("Energia elétrica (ANEEL, via FE-SEDEC)",18)}<div class="tbl"><table><thead><tr><th>Posição</th><th>Sem energia</th><th>Destaques</th></tr></thead><tbody>${ENERGIA.map(e=>`<tr><td class="nw"><b>${fT(e[0])}</b></td><td class="nw">${e[1]}</td><td class="small">${e[2]}</td></tr>`).join("")}</tbody></table></div>
    <div class="pend">${TXT.me_pend}</div></div></div>`}
 
 // ---- ocorrências e impactos
@@ -1734,7 +2060,7 @@ const KPI={
  al(){openModal("al","Alerta e alarme","Alertas emitidos no evento",TXT.kpi.al(),alHTML(),TXT.kpi.al_f,()=>{setFill("ris");setLayers({al:true,cb:true,toq:true});highlight(CBMUNS)})},
  me(){openModal("wi","Chuva e rios","Chuva, rios e córregos",TXT.kpi.me,meHTML(),TXT.kpi.me_f,()=>{setFill("chu");setLayers({me:true,hid:true});highlight(CHUVA.map(c=>c[0]).concat(HIDRO.map(h=>h.mun)))})},
  oc(){openModal("oc","Ocorrências","Ocorrências e impactos",`${SIS.length} ocorrências SisGeO em ${SIS_META.mun} municípios · critérios de impacto da Matriz ICR`,ocHTML(),TXT.kpi.oc_f,()=>{setLayers({oc:true,sis:true});highlight([...new Set(SIS.map(o=>o[0]))])})},
- im(){openModal("en","Danos e impactos","Danos humanos e materiais",TXT.kpi.im,muHTML(),TXT.kpi.im_f,()=>{setFill("sit");setLayers({im:true,dan:true});highlight(Object.keys(MUN))})},
+ im(){openModal("en","Danos e impactos","Danos humanos e materiais",TXT.kpi.im(),muHTML(),TXT.kpi.im_f,()=>{setFill("sit");setLayers({im:true,dan:true});highlight(Object.keys(MUN))})},
  rd(){openModal("m","REDECs na resposta e recuperação","Atuação das REDECs e da SEDEC",TXT.kpi.rd(),redecHTML(),TXT.kpi.rd_f,()=>{setLayers({rp:true,eq:true});setT(T1);highlight(Object.keys(RESP_MUN))})},
  rp(){openModal("m","Resposta e repercussão","Resposta, decretos e repercussão",TXT.kpi.rp,rpHTML(),TXT.kpi.rp_f,()=>{setLayers({rp:true,eq:true});highlight(Object.keys(RESP_MUN).concat(SEP.map(x=>x.m),SE_INT.map(x=>x[0])))})}
 };
@@ -1745,7 +2071,7 @@ document.querySelectorAll("#kgroups .kpi").forEach(k=>{k.onclick=()=>KPI[k.datas
 function openMun(n){
   const r=RISM[n],d=MUN[n],o=ICR[n],sis=(SISM[n]||[]).slice().sort((a,b)=>a[4]-b[4]),hid=HIDM[n]||[],md=MDM[n]||[],c=CHUVA_M[n],al=ALERTA_ICR.find(a=>a[0]===n);
   let b=`<div class="mini">${o?`<div><b style="color:${ICRC[o.g]}">${o.g?"Grau "+o.g:"&lt; 1"}</b><span>${ICRL[o.g].split(" · ")[1]||ICRL[o.g].toLowerCase()} · ${o.rank}º no evento de ${o.ev}</span></div><div><b>${o.idx}/30</b><span>índice de impacto (Matriz ICR)</span></div>`:""}
-    ${d&&d.desal!=null?`<div><b>${d.desal}</b><span>desalojados</span></div>`:""}${d&&d.desab!=null?`<div><b>${d.desab}</b><span>desabrigados</span></div>`:""}${d&&d.vit?`<div><b style="color:#b42318">${d.vit}</b><span>óbito${d.vit>1?"s":""}${d.fer?` · ${d.fer} ferido`:""}</span></div>`:""}${d&&d.fam?`<div><b>${d.famV}</b><span>${d.fam}</span></div>`:""}
+    ${d&&d.desal!=null?`<div><b>${d.desal}</b><span>desalojados</span></div>`:""}${d&&d.desab!=null?`<div><b>${d.desab}</b><span>desabrigados</span></div>`:""}${d&&d.afet?`<div><b>${d.afet.toLocaleString("pt-BR")}</b><span>outros afetados</span></div>`:""}${d&&d.vit?`<div><b style="color:#b42318">${d.vit}</b><span>óbito${d.vit>1?"s":""}${d.fer?` · ${d.fer} ferido`:""}</span></div>`:""}${d&&d.fam?`<div><b>${d.famV}</b><span>${d.fam}</span></div>`:""}
     ${c?`<div><b>${fmt1(c[1])} mm</b><span>chuva (${c[2]})</span></div>`:""}${r?`<div><b style="font-size:16px">${riskBadge(r)}</b><span>risco ${r.tipo} · atualização ${r.upd}</span></div>`:""}${sis.length?`<div><b>${sis.length}</b><span>ocorrências SisGeO</span></div>`:""}</div>`;
   if(d){if(d.aviso)b+=`<div class="callout" style="border-left:4px solid #FF6E1F;margin:12px 0">${d.aviso} <a href="${d.avisoLink}" target="_blank" rel="noopener">${d.avisoTxt}</a></div>`;
     b+=`<h4>Situação informada</h4><div class="relc"><ul>${d.itens.map(x=>`<li>${x}</li>`).join("")}</ul>${d.se?`<div class="small" style="margin-top:6px"><b>Situação de Emergência:</b> ${d.se}${SE_ALL.has(n)?` · <span class="lnks"><a href="${SE_PAINEL}#${SE_SLUG(n)}" target="_blank" rel="noopener">ver no Painel de SE ↗</a></span>`:""}</div>`:""}${d.pend?`<div class="small" style="margin-top:6px"><b>A informar / pendências:</b> ${d.pend}</div>`:""}<div class="small" style="margin-top:6px">Fonte: ${d.fonte}</div></div>`}
@@ -1829,6 +2155,134 @@ $("pf").innerHTML=["Todos",...Object.keys(PCAT)].map(c=>`<button data-f="${c}">$
 document.querySelectorAll("#pf button").forEach(b=>b.onclick=()=>renderProds(b.dataset.f));
 renderProds("Todos");
 
+
+/* =====================================================================
+   RELATÓRIO — PDF (impressão A4) e PowerPoint (PptxGenJS)
+   ===================================================================== */
+const REP_SECS=[
+ ["icr","Matriz ICR — municípios mais impactados",()=>icrHTML()],
+ ["al","Alerta e alarme",()=>alHTML()],
+ ["me","Chuva e rios",()=>meHTML()],
+ ["oc","Ocorrências SisGeO",()=>ocHTML()],
+ ["mu","Municípios e danos humanos",()=>muHTML()],
+ ["rd","Resposta — REDECs e SEDEC",()=>redecHTML()],
+ ["rp","Situação de Emergência e repercussão",()=>rpHTML()],
+ ["md","Mídia e redes",()=>{const f=MDF;MDF="todos";const h=mdHTML();MDF=f;return h}],
+ ["tl","Linha do tempo",()=>{const o=new Set(TLOFF);TLOFF.clear();const h=tlHTML();o.forEach(x=>TLOFF.add(x));return h}]
+];
+const REP_TIT={};REP_SECS.forEach(s=>REP_TIT[s[0]]=s[1]);
+const stripH=h=>{const d=document.createElement("div");d.innerHTML=h;return (d.textContent||"").replace(/\s+/g," ").trim()};
+function munFicha(n){let cap=null;const o=openModal;openModal=(k,e,t,s,b)=>{cap={t,s,b}};try{openMun(n)}finally{openModal=o}return cap}
+function repSel(){const modo=(document.querySelector('input[name="rmodo"]:checked')||{}).value||"tudo";
+  if(modo==="mun"){const n=$("rmun").value;return {modo,mun:n,secs:[]}}
+  const secs=modo==="tudo"?REP_SECS.map(s=>s[0]):[...document.querySelectorAll(".rsec input:checked")].map(i=>i.value);
+  return {modo,secs,resumo:modo==="tudo"||$("rres").checked}}
+function repEscopo(s){return s.modo==="mun"?`Ficha do município — ${s.mun}`:s.modo==="tudo"?"Evento completo":s.secs.map(k=>REP_TIT[k]).join(" · ")}
+function repFiltro(){return SELSET?`Filtro ativo no mapa: ${[...SELSET].join(", ")}.`:""}
+const repAgora=()=>new Date().toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"});
+
+// mapa SVG → PNG (estilos calculados copiados para o clone)
+const SVG_PROPS=["fill","stroke","stroke-width","opacity","fill-opacity","stroke-opacity","font-size","font-weight","font-family","display","visibility","paint-order","stroke-dasharray","stroke-linejoin","stroke-linecap","text-anchor","dominant-baseline"];
+function mapPNG(w=1800){return new Promise(res=>{try{
+  const src=$("map"),cl=src.cloneNode(true);const a=src.querySelectorAll("*"),b=cl.querySelectorAll("*");
+  a.forEach((el,i)=>{const cs=getComputedStyle(el);b[i].setAttribute("style",SVG_PROPS.map(p=>`${p}:${cs.getPropertyValue(p)}`).join(";"))});
+  const vb=src.viewBox.baseVal;const h=Math.round(w*vb.height/vb.width);
+  cl.setAttribute("width",w);cl.setAttribute("height",h);cl.setAttribute("xmlns","http://www.w3.org/2000/svg");cl.style.background="#eef2f6";
+  const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(cl)],{type:"image/svg+xml;charset=utf-8"}));
+  const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#eef2f6";x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);URL.revokeObjectURL(url);res({data:c.toDataURL("image/png"),w,h})};
+  img.onerror=()=>res(null);img.src=url}catch(e){res(null)}})}
+
+function repKPIs(){return KP.map(k=>({l:stripH(k[2]),v:stripH(k[3]),s:stripH(k[4]),p:stripH(k[5]||"")}))}
+
+// ---------- PDF ----------
+async function repPDF(){const s=repSel();if(s.modo!=="mun"&&!s.secs.length&&!s.resumo){alert("Escolha pelo menos uma parte do relatório.");return}
+  const st=$("rstat");st.textContent="Montando o relatório…";
+  const map=(s.modo==="mun"||s.resumo)?await mapPNG(1600):null;
+  let h=`<div class="rcap"><img src="${document.querySelector("header .logo").src}" alt=""><div class="rk">SEDEC-RJ · Força Especializada em Proteção e Defesa Civil</div><h1>${TXT.evento}</h1><h2>${stripH(document.querySelector("header h1").innerHTML)}</h2><p class="re">${repEscopo(s)}</p><p>${repFiltro()}</p><p class="rg">Gerado em ${repAgora()} a partir do painel publicado<br><a href="${location.href.split("#")[0]}">${location.href.split("#")[0]}</a></p></div>`;
+  if(s.modo==="mun"){const f=munFicha(s.mun);h+=`<section class="rs"><h2 class="rh">${f.t}</h2><div class="small">${f.s}</div>${map?`<img class="rmap" src="${map.data}">`:""}${f.b}</section>`}
+  else{
+   if(s.resumo) h+=`<section class="rs"><h2 class="rh">Resumo do evento</h2><div class="rkp">${repKPIs().map(k=>`<div><span>${k.l}</span><b>${k.v}</b><small>${k.s}</small>${k.p?`<em>${k.p}</em>`:""}</div>`).join("")}</div>${map?`<img class="rmap" src="${map.data}"><div class="small">Mapa no momento selecionado na linha do tempo (${fT(TNOW)}), com as camadas ativas.</div>`:""}</section>`;
+   s.secs.forEach(k=>{const f=REP_SECS.find(x=>x[0]===k);h+=`<section class="rs"><h2 class="rh">${f[1]}</h2>${f[2]()}</section>`})}
+  h+=`<section class="rs rfim"><h2 class="rh">Fontes</h2><div class="small">${document.querySelector(".srcs")?document.querySelector(".srcs").innerHTML:""}</div><p class="small">${document.querySelector(".ftr").textContent}</p></section>`;
+  let pr=$("printroot");if(!pr){pr=document.createElement("div");pr.id="printroot";document.body.appendChild(pr)}
+  pr.innerHTML=h;pr.querySelectorAll("button,.tlf,.mdf,.ganttx .gnow").forEach(x=>x.remove());
+  document.body.classList.add("printing");closeModal();st.textContent="";
+  const fim=()=>{document.body.classList.remove("printing");window.removeEventListener("afterprint",fim)};
+  window.addEventListener("afterprint",fim);
+  await Promise.all([...pr.querySelectorAll("img")].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})));
+  setTimeout(()=>{window.print();setTimeout(fim,1500)},120)}
+
+// ---------- PowerPoint ----------
+let PPTX_OK=null;
+function loadPptx(){if(window.PptxGenJS)return Promise.resolve(true);if(PPTX_OK)return PPTX_OK;
+  PPTX_OK=new Promise(r=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js";sc.onload=()=>r(true);sc.onerror=()=>{PPTX_OK=null;r(false)};document.head.appendChild(sc)});return PPTX_OK}
+const NAVY="0B2545",ORANGE="FF6E1F";
+function tableRows(tb){const rows=[];tb.querySelectorAll("tr").forEach((tr,i)=>{const r=[];tr.querySelectorAll("th,td").forEach(c=>{const a=c.querySelector("a[href]");const t=(c.innerText||c.textContent).replace(/\s+\n/g,"\n").replace(/[ \t]+/g," ").trim();
+  const o={fontSize:8,valign:"top",color:"1C2B3F"};if(tr.querySelector("th")){Object.assign(o,{bold:true,color:"FFFFFF",fill:{color:NAVY}})}
+  if(a&&!tr.querySelector("th"))o.hyperlink={url:a.href};r.push({text:t||"—",options:o})});if(r.length)rows.push(r)});return rows}
+function textBlocks(root){const out=[];root.querySelectorAll(".sub,.callout,.pend,.warn,.relc,.small,p,.icrc").forEach(el=>{if(el.closest("table")||el.closest(".icrc")&&!el.classList.contains("icrc")||el.closest(".relc")&&!el.classList.contains("relc")||el.closest(".callout,.pend,.warn")&&!el.matches(".callout,.pend,.warn"))return;const t=(el.innerText||el.textContent).replace(/\n{2,}/g,"\n").trim();if(t.length>2)out.push(t)});return [...new Set(out)]}
+function addTitle(sl,t,sub){
+  sl.addText(t,{x:0.4,y:0.08,w:12.5,h:0.56,fontSize:20,bold:true,color:"FFFFFF",fontFace:"Segoe UI"});
+  if(sub)sl.addText(sub,{x:0.4,y:0.85,w:12.5,h:0.35,fontSize:10,color:"5B6676",italic:true})}
+function pptSection(p,titulo,html,opts={}){const d=document.createElement("div");d.innerHTML=html;d.style.cssText="position:absolute;left:-9999px;top:0;width:1200px";document.body.appendChild(d);
+  try{
+   if(opts.rows){const sl=p.addSlide();addTitle(sl,titulo,opts.sub);sl.addTable(opts.rows,{x:0.4,y:1.25,w:12.5,h:5.4,colW:opts.colW,autoPageLineWeight:0.3,margin:0.04,autoPage:true,autoPageRepeatHeader:true,autoPageHeaderRows:1,newSlideStartY:1.0,border:{type:"solid",pt:0.5,color:"D5DCE6"},fontFace:"Segoe UI"});return}
+   const sub=d.querySelector(".sub");const tbs=[...d.querySelectorAll("table")];
+   tbs.forEach((tb,i)=>{const rows=tableRows(tb);if(rows.length<2)return;let h=tb.closest(".tbl");let prev=h&&h.previousElementSibling;while(prev&&!/^H[345]$/.test(prev.tagName)&&prev.previousElementSibling&&!prev.matches(".tbl"))prev=prev.previousElementSibling;
+     const sl=p.addSlide();addTitle(sl,titulo+(prev&&/^H[345]$/.test(prev.tagName)&&i>0?" — "+prev.textContent.trim():""),i===0&&sub?sub.textContent.trim():null);
+     const nc=rows[0].length;const wt=rows[0].map((_,c)=>Math.max(3,Math.min(60,rows.slice(1,40).reduce((a,r)=>a+((r[c]&&r[c].text)||"").length,0)/Math.max(1,Math.min(39,rows.length-1)))));const sw=wt.reduce((a,b)=>a+b,0);
+     if(nc>8)rows.forEach(r=>r.forEach(c=>c.options.fontSize=7));
+     sl.addTable(rows,{x:0.4,y:1.25,w:12.5,h:5.4,autoPage:true,autoPageRepeatHeader:true,autoPageHeaderRows:1,autoPageLineWeight:0.3,newSlideStartY:1.0,margin:0.04,border:{type:"solid",pt:0.5,color:"D5DCE6"},fontFace:"Segoe UI",colW:wt.map(v=>12.5*v/sw)})});
+   d.querySelectorAll("table").forEach(t=>t.remove());if(opts.noCards)d.querySelectorAll(".icrc").forEach(x=>x.remove());
+   const tx=textBlocks(d);let buf=[],len=0;const flush=()=>{if(!buf.length)return;const sl=p.addSlide();addTitle(sl,titulo+(tbs.length?" — observações":""));
+     sl.addText(buf.map(t=>({text:t,options:{bullet:{code:"25A0"},breakLine:true,paraSpaceAfter:6}})),{x:0.4,y:1.0,w:12.5,h:5.9,fontSize:10,color:"1C2B3F",valign:"top",fontFace:"Segoe UI"});buf=[];len=0};
+   tx.forEach(t=>{if(t.length>1400)t=t.slice(0,1400)+"…";if(len+t.length>1700)flush();buf.push(t);len+=t.length});flush();
+  }finally{d.remove()}}
+async function repPPT(){const s=repSel();if(s.modo!=="mun"&&!s.secs.length&&!s.resumo){alert("Escolha pelo menos uma parte do relatório.");return}
+  const st=$("rstat");st.textContent="Carregando o gerador de PowerPoint…";
+  if(!await loadPptx()){st.innerHTML="Não foi possível carregar o gerador de PowerPoint (sem acesso a cdn.jsdelivr.net). Use o PDF.";return}
+  st.textContent="Montando os slides…";
+  const p=new PptxGenJS();p.layout="LAYOUT_WIDE";p.title=TXT.evento;p.company="SEDEC-RJ";
+  p.defineSlideMaster({title:"SEDEC",background:{color:"FFFFFF"},objects:[{rect:{x:0,y:0,w:13.33,h:0.72,fill:{color:NAVY}}},{rect:{x:0,y:0.72,w:13.33,h:0.05,fill:{color:ORANGE}}},{text:{text:`${TXT.evento} · SEDEC-RJ / FE-SEDEC`,options:{x:0.4,y:7.08,w:9,h:0.3,fontSize:8,color:"5B6676"}}}],slideNumber:{x:12.6,y:7.08,fontSize:8,color:"5B6676"}});
+  const _add=p.addSlide.bind(p);p.addSlide=o=>_add(o||{masterName:"SEDEC"});
+  const cap=_add();cap.background={color:NAVY};cap.addShape("rect",{x:0,y:6.9,w:13.33,h:0.12,fill:{color:ORANGE}});
+  try{cap.addImage({data:document.querySelector("header .logo").src,x:0.6,y:0.6,w:1.3,h:1.3})}catch(e){}
+  cap.addText("SEDEC-RJ · FORÇA ESPECIALIZADA EM PROTEÇÃO E DEFESA CIVIL",{x:0.6,y:2.2,w:12,h:0.4,fontSize:12,color:ORANGE,bold:true,charSpacing:2});
+  cap.addText(TXT.evento,{x:0.6,y:2.7,w:12,h:1.2,fontSize:32,bold:true,color:"FFFFFF"});
+  cap.addText(stripH(document.querySelector("header h1").innerHTML),{x:0.6,y:3.9,w:12,h:0.8,fontSize:14,color:"B0C8E0"});
+  cap.addText([{text:repEscopo(s),options:{breakLine:true,bold:true}},{text:repFiltro(),options:{breakLine:true}},{text:`Gerado em ${repAgora()} · `},{text:"abrir o painel",options:{hyperlink:{url:location.href.split("#")[0]}}}],{x:0.6,y:4.9,w:12,h:1.3,fontSize:12,color:"FFFFFF"});
+  if(s.modo==="mun"){const f=munFicha(s.mun);const m=await mapPNG(1800);if(m){const sl=p.addSlide();addTitle(sl,`${f.t} — mapa`,f.s);const H=5.8,W=Math.min(12.5,H*m.w/m.h);sl.addImage({data:m.data,x:(13.33-W)/2,y:1.25,w:W,h:H})}
+    pptSection(p,f.t,f.b)}
+  else{
+   if(s.resumo){const sl=p.addSlide();addTitle(sl,"Resumo do evento");repKPIs().forEach((k,i)=>{const x=0.4+(i%3)*4.2,y=1.0+Math.floor(i/3)*2.95;
+      sl.addShape("rect",{x,y,w:4.0,h:2.75,fill:{color:"F4F6F9"},line:{color:"D5DCE6"}});sl.addShape("rect",{x,y,w:4.0,h:0.07,fill:{color:ORANGE}});
+      sl.addText([{text:k.l.toUpperCase(),options:{fontSize:9,bold:true,color:"5B6676",breakLine:true}},{text:k.v,options:{fontSize:24,bold:true,color:NAVY,breakLine:true}},{text:k.s,options:{fontSize:9,color:"1C2B3F",breakLine:true}},{text:k.p,options:{fontSize:9,italic:true,color:"C2410C"}}],{x:x+0.15,y:y+0.15,w:3.7,h:2.5,valign:"top"})});
+    const m=await mapPNG(1800);if(m){const sm=p.addSlide();addTitle(sm,"Mapa situacional",`Momento: ${fT(TNOW)} · camadas ativas no painel`);const H=5.8,W=Math.min(12.5,H*m.w/m.h);sm.addImage({data:m.data,x:(13.33-W)/2,y:1.25,w:W,h:H})}}
+   const hd=o=>({fontSize:8,bold:true,color:"FFFFFF",fill:{color:NAVY}}),cl=(t,u)=>({text:t||"—",options:Object.assign({fontSize:8,valign:"top"},u?{hyperlink:{url:u}}:{})});
+   s.secs.forEach(k=>{const f=REP_SECS.find(x=>x[0]===k);
+     if(k==="md"){const rows=[["Data/hora","Município","Tipo","Publicação","Fonte"].map(t=>({text:t,options:hd()}))].concat(MIDIA.filter(m=>inSel(m.mun)).slice().sort((a,b)=>a.t-b.t).map(m=>[cl(mdT(m)),cl(m.mun),cl(m.tipo==="imprensa"?"Imprensa":m.rede),cl(m.tit+(m.url?" ↗":""),m.url),cl(m.fonte)]));pptSection(p,f[1],"",{rows,colW:[1.5,1.7,1.1,5.2,3.0]});return}
+     if(k==="tl"){const rows=[["Momento","Município","Categoria","Fato","Fonte"].map(t=>({text:t,options:hd()}))].concat(EVS.filter(e=>!SELSET||!e.mun||SELSET.has(e.mun)).map(e=>[cl((e.ap?"≈":"")+fT(e.t)),cl(e.mun||"Estado"),cl(CATS[e.cat][0]),cl(e.tit+(e.txt?" — "+e.txt:""),e.url),cl(e.src)]));pptSection(p,f[1],"",{rows,colW:[1.3,1.6,1.4,6.0,2.2]});return}
+     pptSection(p,f[1],f[2](),{noCards:k==="icr"})})}
+  const fs=p.addSlide();addTitle(fs,"Fontes");fs.addText((document.querySelector(".srcs")||{}).innerText||"",{x:0.4,y:1.0,w:12.5,h:5.4,fontSize:9,valign:"top",color:"1C2B3F"});
+  fs.addText([{text:"Painel completo: ",options:{bold:true}},{text:location.href.split("#")[0],options:{hyperlink:{url:location.href.split("#")[0]}}}],{x:0.4,y:6.6,w:12.5,h:0.4,fontSize:10});
+  const nome="Relatorio_evento_16.12.26_"+(s.modo==="mun"?SE_SLUG(s.mun):s.modo==="tudo"?"completo":s.secs.join("-"))+".pptx";
+  await p.writeFile({fileName:nome});st.textContent="PowerPoint gerado: "+nome}
+
+function openRep(){
+  const muns=munList();
+  const b=`<div class="rep"><div class="rrow"><label><input type="radio" name="rmodo" value="tudo" checked> <b>Evento completo</b> <span class="small">— resumo, mapa e todas as partes</span></label></div>
+   <div class="rrow"><label><input type="radio" name="rmodo" value="parte"> <b>Só algumas partes</b></label>
+    <div class="rsecs"><label><input type="checkbox" id="rres" checked> Resumo e mapa</label>${REP_SECS.map(s=>`<label class="rsec"><input type="checkbox" value="${s[0]}"> ${s[1]}</label>`).join("")}</div></div>
+   <div class="rrow"><label><input type="radio" name="rmodo" value="mun"> <b>Ficha de um município</b></label> <select id="rmun">${muns.map(n=>`<option>${n}</option>`).join("")}</select></div>
+   <div class="small" style="margin:8px 0">${SELSET?`O relatório respeita o filtro do mapa (${[...SELSET].length} municípios selecionados).`:"Para um recorte de municípios ou REDECs, selecione-os no mapa antes de gerar."} O mapa sai como está no painel (momento da linha do tempo e camadas ativas).</div>
+   <div class="rbtns"><button class="btn" id="rpdf">Gerar PDF</button><button class="btn" id="rppt">Gerar PowerPoint</button></div>
+   <div class="small" id="rstat" style="margin-top:8px"></div>
+   <div class="small" style="margin-top:8px">PDF: na janela de impressão, escolha “Salvar como PDF”. PowerPoint: o arquivo .pptx é baixado pelo navegador (precisa de internet para carregar o gerador).</div></div>`;
+  openModal("m","Relatório","Gerar relatório do evento","Evento completo, partes do painel ou a ficha de um município · PDF ou PowerPoint",b,"Recorte do que está publicado no painel",null);
+  document.querySelectorAll(".rsecs input").forEach(i=>i.addEventListener("change",()=>{document.querySelector('input[name="rmodo"][value="parte"]').checked=true}));
+  $("rmun").addEventListener("change",()=>{document.querySelector('input[name="rmodo"][value="mun"]').checked=true});
+  $("rpdf").onclick=repPDF;$("rppt").onclick=repPPT}
+$("repbtn").onclick=openRep;
 </script>
 </body>
 </html>
